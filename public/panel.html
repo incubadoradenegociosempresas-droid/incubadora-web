@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Panel | Agente de WhatsApp con IA | Incubadora de Negocios</title>
+<meta name="description" content="Accede a tu panel de cliente para configurar tu agente de WhatsApp con IA.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://incubadoradeempresas.com.mx/panel">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Incubadora de Negocios, Empresas y Proyectos">
+<meta property="og:title" content="Mi Panel | Incubadora de Negocios">
+<meta property="og:description" content="Accede a tu panel de cliente para configurar tu agente de WhatsApp con IA.">
+<meta property="og:url" content="https://incubadoradeempresas.com.mx/panel">
+<meta property="og:image" content="https://incubadoradeempresas.com.mx/img/logo-incubadora-de-negocios.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/logo-incubadora-de-negocios.webp">
+<link rel="stylesheet" href="css/estilo.css">
+
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2167694207152541');fbq('track','PageView');
+</script>
+<noscript><img loading="lazy" decoding="async" height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2167694207152541&ev=PageView&noscript=1" alt=""></noscript>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="img/logo-incubadora-de-negocios.webp" alt="Incubadora de Negocios, Empresas y Proyectos" width="58" height="58">
+      <div><strong>INCUBADORA</strong><span>Negocios &middot; Empresas &middot; Proyectos</span></div>
+    </a>
+    <button class="hamb" id="hamb" aria-label="Abrir menú">&#9776;</button>
+    <ul class="menu" id="menu"><li><a href="/">Inicio</a></li><li><a href="empresa">Empresa</a></li><li><a href="servicios">Servicios</a></li><li><a href="agente-whatsapp-ia">WhatsApp IA</a></li><li><a href="galeria">Galería</a></li><li><a href="testimonios">Testimonios</a></li><li><a href="contacto">Contacto</a></li><li><a href="panel" class="active" aria-current="page">Mi Panel</a></li></ul>
+    <a class="nav-cta" href="https://wa.me/524772732496?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa" target="_blank" rel="noopener">Agenda una asesoría</a>
+  </div>
+</nav>
+<main>
+<style>
+.ap{--ap-bg:#F4F7FB;--ap-card:#fff;--ap-tx:#172033;--ap-mu:#607086;--ap-ln:#E3E9F2;--ap-az:#0B6EA9;--ap-ro:#E91E8C;--ap-ok:#12805C;--ap-wa:#B7791F;--ap-er:#C53030;
+  background:var(--ap-bg);color:var(--ap-tx);padding:28px 16px 64px;min-height:70vh}
+.ap *{box-sizing:border-box}
+.ap-in{max-width:1080px;margin:0 auto}
+.ap h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+.ap h1,.ap h2{letter-spacing:normal;word-spacing:normal}
+.ap h2{font-size:18px;margin:0 0 12px}
+.ap p{margin:0 0 10px;color:var(--ap-mu)}
+.ap-card{background:var(--ap-card);border:1px solid var(--ap-ln);border-radius:16px;padding:20px;margin-bottom:16px}
+.ap-narrow{max-width:440px;margin:24px auto}
+.ap label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--ap-tx)}
+.ap small{display:block;color:var(--ap-mu);font-size:12.5px;margin-top:4px}
+.ap input,.ap textarea,.ap select{width:100%;padding:11px 12px;border:1px solid #C9D3E1;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ap-tx)}
+.ap textarea{min-height:96px;resize:vertical}
+.ap input:focus,.ap textarea:focus{outline:2px solid #9CC9EE;border-color:var(--ap-az)}
+.ap-b{border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--ap-az);color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.ap-b.sec{background:#fff;color:var(--ap-az);border:1px solid #B9CFE3}
+.ap-b.ok{background:var(--ap-ok)}
+.ap-b:disabled{opacity:.55;cursor:not-allowed}
+.ap-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ap-msg{padding:10px 12px;border-radius:10px;font-size:14px;margin-top:12px;display:none}
+.ap-msg.show{display:block}.ap-msg.err{background:#FDECEC;color:var(--ap-er)}.ap-msg.ok{background:#E7F6EF;color:var(--ap-ok)}.ap-msg.info{background:#EAF3FB;color:var(--ap-az)}
+.ap-tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--ap-ln);margin:16px 0 18px;padding-bottom:2px}
+.ap-tab{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--ap-mu);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px}
+.ap-tab.on{color:var(--ap-az);border-bottom-color:var(--ap-az)}
+.ap-pane{display:none}.ap-pane.on{display:block}
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ap-kpi{background:var(--ap-card);border:1px solid var(--ap-ln);border-radius:14px;padding:16px}
+.ap-kpi b{display:block;font-size:26px;line-height:1.1}.ap-kpi span{color:var(--ap-mu);font-size:13px}
+.ap-steps{list-style:none;margin:0;padding:0}
+.ap-steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ap-ln)}
+.ap-steps li:last-child{border-bottom:0}
+.ap-dot{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#E8EEF6;color:var(--ap-mu)}
+.ap-dot.done{background:var(--ap-ok);color:#fff}.ap-dot.now{background:var(--ap-az);color:#fff}
+.ap-steps strong{display:block}.ap-steps em{font-style:normal;color:var(--ap-mu);font-size:14px}
+.ap-bar{height:10px;background:#E8EEF6;border-radius:99px;overflow:hidden;margin:8px 0}
+.ap-bar i{display:block;height:100%;background:var(--ap-az);border-radius:99px}
+.ap-bar i.warn{background:var(--ap-wa)}.ap-bar i.full{background:var(--ap-er)}
+.ap-pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:800;background:#E8EEF6;color:var(--ap-mu)}
+.ap-pill.ok{background:#E7F6EF;color:var(--ap-ok)}.ap-pill.warn{background:#FFF4E0;color:var(--ap-wa)}.ap-pill.err{background:#FDECEC;color:var(--ap-er)}
+.ap-chat{border:1px solid var(--ap-ln);border-radius:14px;background:#ECE5DD;height:420px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ap-bub{max-width:82%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ap-bub img{display:block;max-width:220px;width:100%;border-radius:8px;margin-top:6px}
+.ap-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.ap-img{border:1px solid var(--ap-ln);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ap-img .ph{aspect-ratio:1/1;background:#EEF2F7 center/cover no-repeat}
+.ap-img .ph.pdf,.ap-imgprevs div.pdf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#FDEDEC;color:#B03A2E;font-weight:700;font-size:15px;text-align:center;text-decoration:none}.ap-img .ph.pdf small,.ap-imgprevs div.pdf small{font-weight:400;font-size:11px;color:#7B241C;padding:0 6px;word-break:break-word;line-height:1.2}
+.ap-bub a.ap-doc{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid var(--ap-ln);color:inherit;text-decoration:none;max-width:240px;word-break:break-word}
+.ap-img .bd{padding:9px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ap-img .bd b{font-size:14px;line-height:1.3;word-break:break-word}.ap-img .bd span{font-size:12.5px;color:var(--ap-mu);line-height:1.35;word-break:break-word}
+.ap-img .bd .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.ap-img .bd .ac button{font-size:12.5px;padding:6px 9px}
+.ap-img.off{opacity:.55}.ap-img input,.ap-img textarea{font-size:16px;padding:7px 8px}.ap-img textarea{min-height:70px}
+.ap-imgprevs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ap-imgprevs:empty{display:none}.ap-imgprevs div{width:96px;height:96px;border-radius:10px;background:#EEF2F7 center/cover no-repeat;border:1px solid var(--ap-ln)}
+.ap-cal{border:1px solid var(--ap-ln);border-radius:14px;background:#fff;padding:12px;margin:10px 0 14px}
+.ap-cal .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ap-cal .nav b{font-size:16px;text-transform:capitalize}
+.ap-cal .nav button{min-width:44px;justify-content:center}
+.ap-cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ap-cal .dn{font-size:11.5px;font-weight:800;color:var(--ap-mu);text-align:center;padding:2px 0;text-transform:uppercase}
+.ap-cal .d{min-height:54px;border:1px solid var(--ap-ln);border-radius:9px;padding:4px 5px;cursor:pointer;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:inherit;text-align:left}
+.ap-cal .d.v{visibility:hidden;cursor:default}.ap-cal .d .n{font-size:13px;font-weight:800}
+.ap-cal .d.hoy{border-color:var(--ap-az);box-shadow:inset 0 0 0 1px var(--ap-az)}.ap-cal .d.sel{background:#EAF3FB;border-color:var(--ap-az)}
+.ap-cal .d .c{font-size:11px;font-weight:800;border-radius:6px;padding:1px 5px;background:#E8EEF6;color:var(--ap-az);white-space:nowrap}
+.ap-cal .d .c.p{background:#FCE7F3;color:#B0156B}
+@media(max-width:420px){.ap-cal .d{min-height:46px;padding:3px}.ap-cal .d .c{font-size:10px;padding:0 3px}}
+.ap-bub.u{align-self:flex-end;background:#D9FDD3}.ap-bub.a{align-self:flex-start;background:#fff}
+.ap-bub.h{align-self:flex-start;background:#FFF6D6;border:1px solid #F1DF9B}.ap-bub .quien{display:block;font-size:11.5px;font-weight:800;color:#8A6A00;margin-bottom:2px}
+.ap-opc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ap-opc button{text-align:left;background:#fff;border:2px solid var(--ap-ln);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.ap-opc button:hover{border-color:var(--ap-az)}.ap-opc b{display:block;font-size:15px;margin-bottom:4px}.ap-opc small{display:block;color:var(--ap-mu);line-height:1.4}
+.ap-ayuda{font-size:13px;color:var(--ap-mu);margin-top:8px;line-height:1.45}
+.ap-pausa{background:#FFF6D6;border:1px solid #F1DF9B;border-radius:10px;padding:9px 12px;font-size:14px;margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ap-bub time{display:block;font-size:11px;color:#7a8794;margin-top:3px;text-align:right}
+.ap-send{display:flex;gap:8px;margin-top:10px}.ap-send input{flex:1}
+.ap-leads{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:14px}
+.ap-list{border:1px solid var(--ap-ln);border-radius:14px;background:#fff;max-height:520px;overflow-y:auto}
+.ap-lead{padding:12px 14px;border-bottom:1px solid var(--ap-ln);cursor:pointer}
+.ap-lead:hover,.ap-lead.on{background:#F1F6FC}
+.ap-lead strong{display:block;font-size:15px}.ap-lead span{color:var(--ap-mu);font-size:13px}
+.ap-empty{color:var(--ap-mu);text-align:center;padding:30px 10px;font-size:14px}
+.ap-hide{display:none!important}
+.ap-demo{background:linear-gradient(135deg,#0B6EA9,#E91E8C);color:#fff;border-radius:16px;padding:18px 20px;margin:14px 0 4px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ap-demo p{color:#fff;margin:0;opacity:.95}.ap-demo strong{display:block;font-size:17px;margin-bottom:2px}
+.ap-demo .ap-b{background:#fff;color:#0B6EA9}
+.ap-b.act{background:#E91E8C}
+.ap-cpdia{font-weight:800;font-size:14px;color:var(--ap-mu);margin:16px 2px 8px}
+.ap-cpdia.hoy{color:var(--ap-az)}
+.ap-cp{background:#fff;border:1px solid var(--ap-ln);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.ap-cp .h{flex:0 0 74px;font-weight:800;font-size:16px;line-height:1.2}
+.ap-cp .h small{display:block;font-weight:700;font-size:12px;color:var(--ap-mu);margin-top:4px}
+.ap-cp .c{flex:1;min-width:0}
+.ap-cp .c strong{display:block;font-size:15px}
+.ap-cp .c p{margin:2px 0 8px;font-size:14px;color:#33414f;word-wrap:break-word}
+.ap-cp .acc{display:flex;gap:6px;flex-wrap:wrap}
+.ap-cp .acc .ap-b{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.ap-cp.x{opacity:.55}
+.ap-cp.emp{border-color:#F1B4B4;background:#FFF8F8}
+.ap-form2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ap-form2 .full{grid-column:1/-1}
+@media(max-width:560px){.ap-form2{grid-template-columns:1fr}}
+.ap-esp{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--ap-ln);border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.ap-esp b{display:block}.ap-esp small{margin:0}.ap-esp .acc{display:flex;gap:6px;flex-wrap:wrap}.ap-esp .acc .ap-b{padding:7px 11px;font-size:13px}
+.ap-cal .d .c.r{background:#E7F6EF;color:var(--ap-ok)}
+@media(max-width:720px){.ap-cp{flex-direction:column;gap:6px}.ap-cp .h{flex:none}}
+@media(max-width:720px){.ap-grid{grid-template-columns:1fr 1fr;gap:10px}.ap-kpi b{font-size:22px}.ap-leads{grid-template-columns:1fr}.ap h1{font-size:22px}.ap-chat{height:360px}}
+</style>
+
+<section class="ap" aria-live="polite">
+<div class="ap-in">
+
+  <!-- Cargando -->
+  <div id="vCarga" class="ap-card ap-narrow"><p>Cargando tu panel…</p></div>
+
+  <!-- Acceso -->
+  <div id="vAcceso" class="ap-card ap-narrow ap-hide">
+    <h1 id="accTitulo">Entra a tu panel</h1>
+    <p id="accSub">Administra tu agente de WhatsApp con IA y tus clientes.</p>
+    <label for="accCorreo">Correo</label>
+    <input id="accCorreo" type="email" autocomplete="email" placeholder="tu@correo.com">
+    <label for="accPass">Contraseña</label>
+    <input id="accPass" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres">
+    <div id="accPass2Box" class="ap-hide">
+      <label for="accPass2">Repite tu contraseña</label>
+      <input id="accPass2" type="password" autocomplete="new-password">
+    </div>
+    <div class="ap-row">
+      <button class="ap-b" id="accBtn">Entrar</button>
+      <button class="ap-b sec" id="accCambiar" type="button">Es mi primera vez</button>
+    </div>
+    <div id="accMsg" class="ap-msg"></div>
+    <p style="margin-top:14px;font-size:13px">¿Olvidaste tu contraseña? <a href="https://wa.me/524772732496?text=Necesito%20recuperar%20el%20acceso%20a%20mi%20panel" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </div>
+
+  <!-- Vinculando -->
+  <div id="vVincula" class="ap-card ap-narrow ap-hide">
+    <h1>Activando tu cuenta</h1>
+    <p id="vinTxt">Estamos confirmando tu pago con Stripe. Tarda unos segundos…</p>
+    <div id="vinMsg" class="ap-msg"></div>
+  </div>
+
+  <!-- Sin cuenta -->
+  <div id="vSinCuenta" class="ap-card ap-narrow ap-hide">
+    <h1>No encontramos tu suscripción</h1>
+    <p>Este acceso no está ligado a ningún plan. Si ya pagaste, abre el panel desde la página de confirmación de tu pago o escríbenos y lo resolvemos.</p>
+    <div class="ap-row">
+      <a class="ap-b" href="https://wa.me/524772732496?text=Ya%20pagu%C3%A9%20mi%20plan%20y%20no%20puedo%20entrar%20a%20mi%20panel" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <button class="ap-b sec" id="btnSalir1" type="button">Salir</button>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div id="vPanel" class="ap-hide">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <h1 id="pNegocio">Tu negocio</h1>
+        <p><span id="pPlan" class="ap-pill">Plan</span> <span id="pEstado" class="ap-pill">Estado</span></p>
+      </div>
+      <button class="ap-b sec" id="btnSalir2" type="button">Salir</button>
+    </div>
+    <div id="pAviso" class="ap-msg"></div>
+    <div id="demoBox" class="ap-demo ap-hide">
+      <div><strong id="demoTit">Estás en tu demo gratis</strong><p id="demoTxt"></p></div>
+      <a class="ap-b" id="demoPagar">Activar mi agente · $149 el primer mes</a>
+    </div>
+    <div id="credBox" class="ap-card ap-hide" style="margin-top:14px;border-color:#9CC9EE">
+      <h2>¡Pago confirmado! Crea tu acceso</h2>
+      <p>Entraste con la liga de tu demo. Elige el correo y la contraseña con los que vas a entrar a tu panel de ahora en adelante.</p>
+      <label for="credCorreo">Correo</label><input id="credCorreo" type="email" autocomplete="email">
+      <label for="credPass">Contraseña</label><input id="credPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+      <label for="credPass2">Repite tu contraseña</label><input id="credPass2" type="password" autocomplete="new-password">
+      <div class="ap-row"><button class="ap-b" id="credBtn" type="button">Guardar mi acceso</button></div>
+      <div id="credMsg" class="ap-msg"></div>
+    </div>
+
+    <div class="ap-tabs" role="tablist">
+      <button class="ap-tab on" data-t="inicio">Inicio</button>
+      <button class="ap-tab" data-t="negocio">Mi negocio</button>
+      <button class="ap-tab" data-t="fotos">Fotos</button>
+      <button class="ap-tab" data-t="probar">Probar agente</button>
+      <button class="ap-tab" data-t="clientes">Clientes</button>
+      <button class="ap-tab" data-t="citas">Citas y pedidos</button>
+      <button class="ap-tab" data-t="envios">Envíos</button>
+      <button class="ap-tab" data-t="plan">Mi plan</button>
+    </div>
+
+    <!-- Inicio -->
+    <div class="ap-pane on" id="t-inicio">
+      <div class="ap-grid" style="margin-bottom:16px" id="kpis">
+        <div class="ap-kpi"><b id="kContactos">0</b><span>contactos atendidos este mes</span></div>
+        <div class="ap-kpi"><b id="kLeads">0</b><span>clientes en tu CRM</span></div>
+        <div class="ap-kpi"><b id="kCalientes">0</b><span>clientes listos para comprar</span></div>
+        <div class="ap-kpi"><b id="kMsj">0</b><span>mensajes en 7 días</span></div>
+        <div class="ap-kpi" style="cursor:pointer" id="kCitasBox"><b id="kCitas">0</b><span>citas y pedidos para hoy</span></div>
+      </div>
+      <div class="ap-card" id="novCard" style="border-color:#B9CFE3;background:#F5FAFF">
+        <h2 style="margin-bottom:6px">✨ Nuevo en tu panel</h2>
+        <p style="margin-bottom:4px"><b>Fotos y PDF:</b> sube tu menú, productos, tu lugar o tus folletos en PDF y tu agente se los manda a tus clientes cuando los pidan.</p>
+        <p style="margin-bottom:0"><b>Calendario:</b> ve tus citas, reservas y pedidos por día.</p>
+        <div class="ap-row"><button class="ap-b" type="button" id="novFotos">Subir fotos o PDF</button><button class="ap-b sec" type="button" id="novCal">Ver calendario</button></div>
+      </div>
+      <div class="ap-card">
+        <h2>Pon a trabajar a tu agente</h2>
+        <ul class="ap-steps" id="pasos"></ul>
+      </div>
+      <div class="ap-card ap-hide" id="coexCard">
+        <h2>Tu WhatsApp Business y tu agente</h2>
+        <p>Usas tu mismo número: tú sigues contestando desde tu celular cuando quieras. Si respondes a mano en un chat, el agente se calla en ese chat para no contestar encima de ti.</p>
+        <label for="coexHoras">Cuando contesto desde mi celular, el agente se calla en ese chat por</label>
+        <select id="coexHoras" style="max-width:220px"><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="12">12 horas</option><option value="24">24 horas</option><option value="48">2 días</option></select>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-weight:700;text-transform:none;letter-spacing:normal;font-size:15px;color:inherit"><input type="checkbox" id="coexContactos" style="width:auto;margin-top:3px"> <span>No contestar a los contactos que tengo guardados en mi celular <small id="coexNum" style="display:block;font-weight:400;color:var(--ap-mu);text-transform:none;letter-spacing:normal;font-size:13px;margin-top:2px"></small></span></label>
+        <div class="ap-row"><button class="ap-b" id="coexGuardar" type="button">Guardar</button></div>
+        <div id="coexMsg" class="ap-msg"></div>
+      </div>
+    </div>
+
+    <!-- Mi negocio -->
+    <div class="ap-pane" id="t-negocio">
+      <div class="ap-card">
+        <h2>Entrena a tu agente</h2>
+        <p>Todo lo que escribas aquí es lo que tu agente sabe. Si no está aquí, dirá que lo confirma con tu equipo. Entre más claro, mejor vende.</p>
+        <label for="fNegocio">Nombre del negocio</label>
+        <input id="fNegocio" maxlength="80">
+        <label for="fGiro">Giro</label>
+        <input id="fGiro" maxlength="80" placeholder="Ej. Taquería, clínica dental, venta de calzado">
+        <label for="fDesc">¿Qué hace tu negocio? *</label>
+        <textarea id="fDesc" maxlength="4000" placeholder="Quiénes son, qué venden, dónde están, qué los hace diferentes."></textarea>
+        <label for="fProd">Productos o servicios con precios *</label>
+        <textarea id="fProd" maxlength="8000" style="min-height:140px" placeholder="Un producto por renglón: nombre, precio y lo que incluye."></textarea>
+        <label for="fHorario">Horario, ubicación, envíos y formas de pago</label>
+        <textarea id="fHorario" maxlength="2000"></textarea>
+        <label for="fFaqs">Preguntas frecuentes</label>
+        <textarea id="fFaqs" maxlength="6000" placeholder="P: ¿Hacen envíos? R: Sí, en León sin costo arriba de $500."></textarea>
+        <label for="fTono">Tono</label>
+        <select id="fTono">
+          <option>Amable y profesional.</option>
+          <option>Cercano y casual, como un amigo que recomienda.</option>
+          <option>Formal y respetuoso, de usted.</option>
+          <option>Entusiasta y directo, enfocado en cerrar la venta.</option>
+        </select>
+        <label for="fReglas">Reglas especiales</label>
+        <textarea id="fReglas" maxlength="2000" placeholder="Ej. Nunca des descuentos. Si piden factura, pide su RFC."></textarea>
+        <label for="fTel">WhatsApp donde quieres recibir avisos *</label>
+        <input id="fTel" inputmode="tel" maxlength="20" placeholder="10 dígitos">
+        <small>Ahí te avisamos cuando un cliente quiera comprar, agende una cita o haga un pedido, y cuando te acerques al límite de tu plan. Los avisos te llegan desde el WhatsApp de Incubadora, 477 253 2911: guárdalo para que no se te pasen.</small>
+        <div class="ap-row"><button class="ap-b" id="btnGuardar">Guardar</button></div>
+        <div id="negMsg" class="ap-msg"></div>
+      </div>
+
+    </div>
+
+    <!-- Fotos -->
+    <div class="ap-pane" id="t-fotos">
+      <div class="ap-card" id="imgCard">
+        <h2>Fotos y PDF que tu agente puede mandar</h2>
+        <p>Sube tu menú, tus productos, tu lugar, tu lista de precios o un folleto en PDF. Cuando un cliente los pida, tu agente se los manda solo por WhatsApp.</p>
+        <div class="ap-imgs" id="imgLista"></div>
+        <label for="imgArchivo">Fotos (JPG o PNG) o PDF (hasta 10 MB) · puedes elegir varios a la vez</label>
+        <input id="imgArchivo" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.pdf">
+        <div class="ap-imgprevs" id="imgPrev"></div>
+        <small id="imgVarias" class="ap-hide">Si eliges varias (ej. las 2 hojas de tu menú), se guardan juntas y tu agente las manda juntas.</small>
+        <label for="imgNombre">Nombre *</label>
+        <input id="imgNombre" maxlength="60" placeholder="Ej. Menú de comida">
+        <label for="imgDesc">¿Qué muestra y cuándo mandarla? *</label>
+        <textarea id="imgDesc" maxlength="300" style="min-height:80px" placeholder="Ej. Menú completo con precios de platillos y bebidas. Mándala cuando pregunten qué hay de comer o los precios."></textarea>
+        <small>Tu agente decide qué mandar leyendo esta descripción: entre más clara, mejor. Ojo: tu agente no lee lo que dice adentro del PDF o la foto; los precios y datos también deben estar escritos en "Mi negocio".</small>
+        <div class="ap-row"><button class="ap-b" id="imgSubir" type="button">Subir</button><span class="ap-pill" id="imgCuenta"></span></div>
+        <div id="imgMsg" class="ap-msg"></div>
+      </div>
+    </div>
+
+    <!-- Probar -->
+    <div class="ap-pane" id="t-probar">
+      <div class="ap-card">
+        <h2>Prueba a tu agente antes de activarlo</h2>
+        <p>Escríbele como si fueras un cliente. Usa lo que guardaste en "Mi negocio". <span id="prQuedan"></span></p>
+        <div class="ap-chat" id="prChat"><div class="ap-empty">Escribe un mensaje para empezar. Ej. "¿Cuánto cuesta…?"</div></div>
+        <div class="ap-send">
+          <input id="prTxt" maxlength="1000" placeholder="Escribe como cliente…" autocomplete="off">
+          <button class="ap-b" id="prBtn">Enviar</button>
+        </div>
+        <div class="ap-row"><button class="ap-b sec" id="prReset" type="button">Empezar de nuevo</button><a class="ap-b act ap-hide" id="prActivar">Activar mi agente · $149</a></div>
+        <div id="prMsg" class="ap-msg"></div>
+      </div>
+    </div>
+
+    <!-- Clientes -->
+    <div class="ap-pane" id="t-clientes">
+      <div class="ap-row" style="margin:0 0 12px">
+        <input id="clBuscar" placeholder="Buscar por nombre o teléfono" style="max-width:320px">
+        <select id="clEstado" style="max-width:200px">
+          <option value="">Todos</option><option value="caliente">Listos para comprar</option><option value="escalado">Pidieron asesor</option>
+          <option value="respondio">Respondieron</option><option value="nuevo">Nuevos</option>
+        </select>
+      </div>
+      <div class="ap-leads">
+        <div class="ap-list" id="clLista"><div class="ap-empty">Aún no hay clientes. Aparecerán aquí en cuanto tu agente empiece a atender.</div></div>
+        <div>
+          <div class="ap-card" id="clDetalle" style="margin:0">
+            <div id="clVacio" class="ap-empty">Elige un cliente para ver su conversación.</div>
+            <div id="clInfo" class="ap-hide">
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                <div><h2 id="clNombre" style="margin:0"></h2><p id="clTel" style="margin:0"></p></div>
+                <div class="ap-row" style="margin:0">
+                  <select id="clEtapa" style="max-width:170px" class="ap-hide">
+                    <option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="interesado">Interesado</option>
+                    <option value="cotizado">Cotizado</option><option value="ganado">Ganado</option><option value="perdido">Perdido</option>
+                  </select>
+                  <a class="ap-b ok" id="clWa" target="_blank" rel="noopener">Abrir WhatsApp</a>
+                </div>
+              </div>
+              <div id="clPausa" class="ap-pausa ap-hide"></div>
+              <div class="ap-chat" id="clChat" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citas y pedidos -->
+    <div class="ap-pane" id="t-citas">
+      <div class="ap-card" style="margin-bottom:12px">
+        <h2 style="margin-bottom:4px">Citas y pedidos</h2>
+        <p style="margin:0">Aquí aparece cada cita que agenda tu agente y cada pedido que toma, en cuanto se lo confirma al cliente. También te llega el aviso a tu WhatsApp.</p>
+      </div>
+      <div class="ap-row" style="margin:0 0 4px">
+        <select id="cpVista" style="max-width:220px"><option value="proximos">Hoy y próximos</option><option value="cal">Calendario</option><option value="todos">Últimos 60 días</option></select>
+        <select id="cpTipo" style="max-width:170px"><option value="">Todo</option><option value="reserva">Solo reservas</option><option value="cita">Solo citas</option><option value="pedido">Solo pedidos</option></select>
+        <button class="ap-b" id="cpNueva" type="button">➕ Agregar</button>
+        <button class="ap-b sec" id="cpVerCal" type="button">📅 Calendario</button>
+        <button class="ap-b sec" id="cpEspBtn" type="button">🏠 Mis espacios</button>
+        <button class="ap-b sec" id="cpRecargar" type="button">Actualizar</button>
+      </div>
+      <div class="ap-card ap-hide" id="cpEsp" style="margin-top:12px">
+        <h2 style="margin-bottom:4px">Mis espacios</h2>
+        <p style="margin:0">Tus cabañas, habitaciones, mesas o consultorios. Tu agente revisa lo que ya está ocupado antes de ofrecer fechas, para que no haya empalmes.</p>
+        <div id="espLista"></div>
+        <div class="ap-form2" id="espForm" style="margin-top:6px">
+          <input type="hidden" id="espId">
+          <div><label for="espNombre">Nombre *</label><input id="espNombre" maxlength="60" placeholder="Ej. Cabaña Roble"></div>
+          <div><label for="espTipo">Tipo</label><select id="espTipo"><option value="hospedaje">Hospedaje (cabaña, habitación)</option><option value="mesa">Reservaciones con hora (restaurante, mesas)</option><option value="servicio">Citas (consultorio, silla, cancha)</option></select></div>
+          <div><label for="espCap" id="espCapLbl">Máximo de personas</label><input id="espCap" type="number" min="1" max="500" inputmode="numeric" placeholder="Ej. 4"></div>
+          <div id="espCupoBox"><label for="espCupo" id="espCupoLbl">¿Cuántas iguales tienes?</label><input id="espCupo" type="number" min="1" max="500" inputmode="numeric" value="1"></div>
+          <div class="espHosp"><label for="espEnt">Hora de entrada</label><input id="espEnt" maxlength="20" placeholder="Ej. 3:00 pm"></div>
+          <div class="espHosp"><label for="espSal">Hora de salida</label><input id="espSal" maxlength="20" placeholder="Ej. 12:00 pm"></div>
+          <div class="full ap-row"><button class="ap-b" id="espGuardar" type="button">Guardar espacio</button><button class="ap-b sec ap-hide" id="espCancelar" type="button">Cancelar</button></div>
+        </div>
+        <div id="espMsg" class="ap-msg"></div>
+      </div>
+      <div class="ap-card ap-hide" id="cpForm" style="margin-top:12px">
+        <h2 style="margin-bottom:4px" id="rfTit">Agregar reserva</h2>
+        <p style="margin:0">Registra las reservas, citas o pedidos que te llegan por otros medios. Tu agente las toma en cuenta para no empalmar.</p>
+        <div class="ap-form2">
+          <input type="hidden" id="rfId">
+          <div><label for="rfTipo">Tipo</label><select id="rfTipo"><option value="reserva">Reserva</option><option value="cita">Cita</option><option value="pedido">Pedido</option></select></div>
+          <div><label for="rfEsp">Espacio</label><select id="rfEsp"><option value="">— Ninguno —</option></select></div>
+          <div><label for="rfNombre">Nombre del cliente *</label><input id="rfNombre" maxlength="80"></div>
+          <div><label for="rfTel">WhatsApp del cliente</label><input id="rfTel" inputmode="tel" maxlength="20" placeholder="10 dígitos"></div>
+          <div><label for="rfFecha" id="rfFechaLbl">Fecha *</label><input id="rfFecha" type="date"></div>
+          <div id="rfFinBox"><label for="rfFin" id="rfFinLbl">Fecha de salida</label><input id="rfFin" type="date"></div>
+          <div id="rfHoraBox"><label for="rfHora">Hora</label><input id="rfHora" type="time"></div>
+          <div><label for="rfPers">Personas</label><input id="rfPers" type="number" min="1" max="500" inputmode="numeric"></div>
+          <div><label for="rfTotal">Total ($)</label><input id="rfTotal" inputmode="decimal" maxlength="12"></div>
+          <div><label for="rfEstado">Estado</label><select id="rfEstado"><option value="confirmada">Confirmada</option><option value="pendiente">Por confirmar</option><option value="hecha">Ya se atendió / entregó</option><option value="cancelada">Cancelada</option></select></div>
+          <div class="full"><label for="rfDet">Detalle</label><input id="rfDet" maxlength="300" placeholder="Ej. Cena de aniversario, mesa en terraza"></div>
+          <div class="full"><label for="rfNotas">Notas internas</label><textarea id="rfNotas" maxlength="1000" style="min-height:70px" placeholder="Solo tú las ves. Ej. Pagó anticipo de $500 por transferencia"></textarea></div>
+          <div class="full ap-row"><button class="ap-b" id="rfGuardar" type="button">Guardar</button><button class="ap-b sec" id="rfCancelar" type="button">Cancelar</button></div>
+        </div>
+        <div id="rfMsg" class="ap-msg"></div>
+        <div class="ap-row ap-hide" id="rfForzarBox"><button class="ap-b act" id="rfForzar" type="button">Guardar de todos modos</button></div>
+      </div>
+      <div class="ap-cal ap-hide" id="cpCal"></div>
+      <div id="cpLista"><div class="ap-empty">Cargando…</div></div>
+    </div>
+
+    <!-- Envíos masivos (2-dic-2026) -->
+    <div class="ap-pane" id="t-envios">
+      <div class="ap-card" style="margin-bottom:12px">
+        <h2 style="margin-bottom:4px">Envíos masivos</h2>
+        <p style="margin:0">Manda una promoción a tus clientes por WhatsApp. Tu agente contesta a quien responda y todo queda en tu CRM.</p>
+        <div class="ap-msg" id="evAviso"></div>
+      </div>
+      <div id="evCuerpo" class="ap-hide">
+        <div class="ap-grid" style="margin-bottom:16px">
+          <div class="ap-kpi"><b id="evCalidad">—</b><span>Calidad de tu número</span></div>
+          <div class="ap-kpi"><b id="evCupo">0 / 0</b><span>Contactos hoy (tope 24 h)</span></div>
+          <div class="ap-kpi"><b id="evContactos">0</b><span>Contactos disponibles</span></div>
+          <div class="ap-kpi"><b id="evBajas">0</b><span>Pidieron no recibir más</span></div>
+        </div>
+
+        <!-- Plantillas -->
+        <div class="ap-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2 style="margin:0">1. Tus mensajes (plantillas)</h2>
+            <button class="ap-b" id="evNuevaTpl" type="button">➕ Nuevo mensaje</button>
+          </div>
+          <p style="margin-top:8px">WhatsApp solo deja mandar mensajes masivos aprobados por Meta. Escríbelo aquí, lo revisamos y lo mandamos a aprobación por ti (tarda de minutos a 24 h).</p>
+          <div id="evTplForm" class="ap-hide" style="border-top:1px solid var(--ap-ln);margin-top:12px;padding-top:6px">
+            <input type="hidden" id="evTplId">
+            <label for="evTplNombre">Nombre interno (solo para ti)</label>
+            <input id="evTplNombre" maxlength="40" placeholder="Ej. Promo botas diciembre">
+            <label for="evTplEnc">Encabezado</label>
+            <select id="evTplEnc"><option value="ninguno">Sin encabezado</option><option value="texto">Título de texto</option><option value="imagen">Una de mis fotos</option></select>
+            <input id="evTplEncTxt" class="ap-hide" maxlength="60" placeholder="Ej. Solo esta semana" style="margin-top:8px">
+            <select id="evTplEncImg" class="ap-hide" style="margin-top:8px"></select>
+            <label for="evTplCuerpo">Mensaje</label>
+            <textarea id="evTplCuerpo" maxlength="1024" placeholder="Hola {{1}}, en (tu negocio) tenemos (tu oferta) hasta el (fecha). Escríbenos aquí para apartar."></textarea>
+            <div class="ap-row" style="margin-top:6px"><button class="ap-b sec" id="evTplVar" type="button">Insertar nombre del cliente {{1}}</button><small id="evTplLargo" style="margin:0">0 / 1024</small></div>
+            <label for="evTplPie">Pie de página (opcional)</label>
+            <input id="evTplPie" maxlength="60" placeholder="Ej. Zapatería Lupita · León, Gto.">
+            <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Cómo escribirlo para que Meta lo apruebe</summary>
+              <ul style="color:var(--ap-mu);font-size:14px;margin:8px 0 0 18px;padding:0">
+                <li>Di el nombre de tu negocio y una oferta clara.</li>
+                <li>{{1}} es el nombre del cliente: úsalo una sola vez, nunca al inicio ni al final.</li>
+                <li>Ligas completas de tu sitio; nada de bit.ly ni acortadores.</li>
+                <li>Sin MAYÚSCULAS gritando, sin "!!!", sin "último aviso" ni falsas urgencias.</li>
+                <li>No se permiten: préstamos dudosos, cripto, apuestas, alcohol, tabaco o vapeadores, medicamentos, armas, contenido para adultos ni "dinero fácil".</li>
+                <li>Al final se agrega solo el botón "No recibir más". Quien lo toque ya no recibe envíos.</li>
+              </ul>
+            </details>
+            <label>Así se verá</label>
+            <div id="evTplPrev" style="background:#E7DDD3;border-radius:12px;padding:12px"><div style="background:#fff;border-radius:10px;padding:10px 12px;max-width:340px;font-size:14px;white-space:pre-wrap;color:#172033"></div></div>
+            <div class="ap-row">
+              <button class="ap-b sec" id="evTplGuardar" type="button">Guardar y revisar</button>
+              <button class="ap-b" id="evTplMeta" type="button">Mandar a aprobación de Meta</button>
+              <button class="ap-b sec" id="evTplCancelar" type="button">Cancelar</button>
+            </div>
+            <div class="ap-msg" id="evTplMsg"></div>
+            <div id="evTplRev"></div>
+          </div>
+          <div id="evTplLista" style="margin-top:12px"></div>
+        </div>
+
+        <!-- Envíos -->
+        <div class="ap-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2 style="margin:0">2. Tus envíos</h2>
+            <button class="ap-b" id="evNuevoEnv" type="button">➕ Nuevo envío</button>
+          </div>
+          <div id="evEnvForm" class="ap-hide" style="border-top:1px solid var(--ap-ln);margin-top:12px;padding-top:6px">
+            <label for="evEnvNombre">Nombre del envío</label>
+            <input id="evEnvNombre" maxlength="80" placeholder="Ej. Botas diciembre">
+            <label for="evEnvTpl">Mensaje</label>
+            <select id="evEnvTpl"></select>
+            <label>¿A quién?</label>
+            <select id="evEnvA"><option value="todos">A todos mis contactos</option><option value="lista">Solo a una lista que pego o subo</option></select>
+            <div id="evEnvListaBox" class="ap-hide">
+              <textarea id="evEnvLista" placeholder="Un contacto por renglón: nombre, teléfono&#10;Ana López, 477 123 4567&#10;Beto, 4779876543"></textarea>
+              <div class="ap-row" style="margin-top:6px"><input type="file" id="evEnvArchivo" accept=".csv,.txt" style="max-width:280px"><small id="evEnvListaCuenta" style="margin:0">0 números válidos</small></div>
+              <small>Máximo 5,000. Se agregan a tus contactos. Los que ya pidieron no recibir más se saltan solos.</small>
+            </div>
+            <div class="ap-msg info show" id="evEnvCosto" style="margin-top:14px"></div>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="evEnvPermiso" style="width:auto;margin-top:3px"> <span>Confirmo que estas personas me dieron permiso de escribirles por WhatsApp y que puedo enviarles promociones. Entiendo que si piden no recibir más, se les deja de enviar.</span></label>
+            <div class="ap-row">
+              <button class="ap-b" id="evEnvCrear" type="button">Crear envío</button>
+              <button class="ap-b sec" id="evEnvCancelar" type="button">Cancelar</button>
+            </div>
+            <div class="ap-msg" id="evEnvMsg"></div>
+          </div>
+          <div id="evEnvLista2" style="margin-top:12px"></div>
+          <small style="margin-top:10px">Los envíos salen todos los días de 9 a 20 h, 20 por minuto, hasta tu tope de 24 h. Se pausan solos si la calidad de tu número baja, si muchos fallan o si muchos piden no recibir más. Meta cobra cada mensaje entregado a tu tarjeta (no a Incubadora). Si tu agente contesta más de 1,000 mensajes en el mes, Meta también puede cobrar esas respuestas.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan -->
+    <div class="ap-pane" id="t-plan">
+      <div class="ap-card">
+        <h2>Consumo del mes</h2>
+        <p><b id="plUso">0 de 0</b> contactos atendidos desde el <span id="plDesde"></span>.</p>
+        <div class="ap-bar"><i id="plBar" style="width:0"></i></div>
+        <small>Cada persona distinta que platica con tu agente en el mes cuenta como 1 contacto. Al llegar al límite, quienes ya te escribieron siguen atendidos; los nuevos ya no.</small>
+        <div class="ap-row">
+          <a class="ap-b" id="plExtra" target="_blank" rel="noopener">Agregar 100 contactos ($99)</a>
+          <a class="ap-b sec" id="plPortal" target="_blank" rel="noopener">Cambiar plan, tarjeta, facturas o cancelar</a>
+        </div>
+      </div>
+      <div class="ap-card">
+        <h2>Planes</h2>
+        <div class="ap-grid" id="plPlanes"></div>
+        <small style="margin-top:10px">Precios con IVA incluido. El cambio de plan se hace en el portal y se cobra proporcional a los días restantes.</small>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  const SB_URL='https://ytxnmscxyjttqftmznqj.supabase.co';
+  const SB_KEY='sb_publishable_T3LJo-8teMIkimAtHitGWA_XKjzDBP5';
+  const PROBADOR='https://tidy-larch-694611.hostingersite.com/webhook/crm-probar-agente';
+  const PORTAL='https://billing.stripe.com/p/login/eVqaEX6eceOddIF79CafS00';
+  const EXTRA='https://buy.stripe.com/fZu28r320axXawt1PiafS0f';
+  const WA_SOPORTE='https://wa.me/524772732496?text=';
+  // 17-nov-2026: DEMO SIN PAGO (liga /panel?demo=TOKEN que manda Karina). 10 respuestas de prueba, 72 h.
+  const DEMO_FN=SB_URL+'/functions/v1/demo-acceso';
+  const LIGA_ACTIVAR='https://buy.stripe.com/fZu5kD1XWbC16gd1PiafS0c';
+  const PLANES=[
+    {k:'arranque',n:'Arranque',p:490,c:150,f:['Agente IA 24/7','CRM de clientes','Agenda citas y toma pedidos','Calendario de citas y pedidos','Manda hasta 10 fotos o PDF (menú, productos, folletos)','Seguimiento automático (24 h)','Aviso a tu WhatsApp','1 usuario']},
+    {k:'crecimiento',n:'Crecimiento',p:990,c:500,f:['Todo Arranque','Envíos masivos (250 al día)','Hasta 30 fotos o PDF','Etapas de venta','3 usuarios']},
+    {k:'pro',n:'Pro',p:1990,c:1200,f:['Todo Crecimiento','Envíos masivos (hasta 1,000 al día)','Hasta 100 fotos o PDF','IA superior','10 usuarios']}
+  ];
+  const $=id=>document.getElementById(id);
+  const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  let datos=null, modoRegistro=false, prHist=[], leadSel=null;
+
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('s')){store.set('ap_folio',qs.get('s'));history.replaceState(null,'',location.pathname);}
+  if(qs.get('demo')){store.set('ap_demo',qs.get('demo'));history.replaceState(null,'',location.pathname);}
+  const esDemo=()=>!!(datos&&datos.estado==='demo');
+  const ligaActivar=()=>LIGA_ACTIVAR+'?prefilled_promo_code=ARRANQUE149&client_reference_id='+encodeURIComponent((datos&&datos.tenant_id)||'');
+  async function entrarDemo(tok){
+    vista('vCarga');
+    let x={};
+    try{const r=await fetch(DEMO_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY},body:JSON.stringify({accion:'entrar',token:tok})});x=await r.json();}catch(e){x={motivo:'red'};}
+    store.del('ap_demo');
+    if(!x.ok||!x.token_hash){
+      const m={usa_tu_correo:'Ya creaste tu acceso. Entra con tu correo y tu contraseña.',liga_invalida:'Esta liga ya no está activa. Si ya activaste tu agente, entra con tu correo y contraseña; si no, pídele una nueva a Karina por WhatsApp.',demo_cerrado:'Tu demo ya cerró. Escríbenos por WhatsApp y te ayudamos a activar tu agente.',red:'No hay conexión. Recarga la página.'};
+      vista('vAcceso');modoAcceso(false);msg('accMsg',m[x.motivo]||'No se pudo abrir tu demo. Recarga la página.','err');return false;
+    }
+    await sb.auth.signOut().catch(()=>{});
+    const v=await sb.auth.verifyOtp({token_hash:x.token_hash,type:'email'});
+    if(v.error){vista('vAcceso');modoAcceso(false);msg('accMsg','No se pudo abrir tu demo. Recarga la página.','err');return false;}
+    return true;
+  }
+
+  function vista(id){['vCarga','vAcceso','vVincula','vSinCuenta','vPanel'].forEach(v=>$(v).classList.toggle('ap-hide',v!==id));}
+  function msg(el,t,tipo){const m=$(el);m.textContent=t||'';m.className='ap-msg'+(t?' show '+(tipo||'info'):'');}
+  const pesos=n=>'$'+Number(n||0).toLocaleString('es-MX');
+  const fecha=s=>s?new Date(s).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const fechaDia=s=>{if(!s)return'';const[y,m,d]=String(s).slice(0,10).split('-');return new Date(y,m-1,d).toLocaleDateString('es-MX',{day:'numeric',month:'long'});};
+
+  // ===== Acceso =====
+  function modoAcceso(reg){
+    modoRegistro=reg;
+    $('accTitulo').textContent=reg?'Crea tu acceso':'Entra a tu panel';
+    $('accSub').textContent=reg?'Usa el mismo correo con el que pagaste. Te servirá para entrar siempre.':'Administra tu agente de WhatsApp con IA y tus clientes.';
+    $('accPass2Box').classList.toggle('ap-hide',!reg);
+    $('accBtn').textContent=reg?'Crear acceso':'Entrar';
+    $('accCambiar').textContent=reg?'Ya tengo acceso':'Es mi primera vez';
+    $('accPass').autocomplete=reg?'new-password':'current-password';
+    msg('accMsg','');
+  }
+  $('accCambiar').onclick=()=>modoAcceso(!modoRegistro);
+  $('accBtn').onclick=async()=>{
+    const email=$('accCorreo').value.trim().toLowerCase(), pass=$('accPass').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('accMsg','Escribe un correo válido.','err');
+    if(pass.length<8)return msg('accMsg','La contraseña debe tener al menos 8 caracteres.','err');
+    $('accBtn').disabled=true;
+    try{
+      if(modoRegistro){
+        if(pass!==$('accPass2').value)throw new Error('Las contraseñas no coinciden.');
+        const r=await sb.auth.signUp({email,password:pass});
+        if(r.error){ if(/already|registered/i.test(r.error.message))throw new Error('Ese correo ya tiene acceso. Usa "Ya tengo acceso".'); throw r.error; }
+        if(!r.data.session){const r2=await sb.auth.signInWithPassword({email,password:pass}); if(r2.error)throw r2.error;}
+      }else{
+        const r=await sb.auth.signInWithPassword({email,password:pass});
+        if(r.error)throw new Error('Correo o contraseña incorrectos.');
+      }
+      await arrancar();
+    }catch(e){msg('accMsg',e.message||'No se pudo entrar. Intenta de nuevo.','err');}
+    finally{$('accBtn').disabled=false;}
+  };
+  ['btnSalir1','btnSalir2'].forEach(b=>$(b).onclick=async()=>{await sb.auth.signOut();store.del('ap_folio');location.reload();});
+
+  // ===== Arranque =====
+  async function arrancar(){
+    const tokDemo=store.get('ap_demo');
+    if(tokDemo&&!(await entrarDemo(tokDemo)))return;
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session){vista('vAcceso');modoAcceso(!!store.get('ap_folio'));return;}
+    let r=await sb.rpc('crm_mi_panel');
+    if(r.data&&r.data.ok&&r.data.estado==='demo'&&store.get('ap_folio')){
+      // Regresó de pagar desde su demo: se espera a que Stripe confirme el pago.
+      vista('vVincula');
+      for(let i=0;i<30;i++){await new Promise(ok=>setTimeout(ok,3000));r=await sb.rpc('crm_mi_panel');if(r.data&&r.data.ok&&r.data.estado!=='demo')break;}
+      if(r.data&&r.data.estado==='demo'){msg('vinMsg','Tu pago tarda más de lo normal en confirmarse. Recarga esta página en un minuto o escríbenos por WhatsApp.','err');return;}
+    }
+    if(r.data&&r.data.ok){store.del('ap_folio');return pintar(r.data);}
+    const folio=store.get('ap_folio');
+    if(!folio){vista('vSinCuenta');return;}
+    vista('vVincula');
+    for(let i=0;i<20;i++){
+      const v=await sb.rpc('crm_vincular',{p_session:folio});
+      const d=v.data||{};
+      if(d.ok){store.del('ap_folio');r=await sb.rpc('crm_mi_panel');return pintar(r.data);}
+      if(d.motivo==='ya_tiene_dueno'){msg('vinMsg','Este pago ya está ligado a otro correo. Entra con ese correo o escríbenos.','err');return;}
+      if(d.motivo==='folio_invalido'){vista('vSinCuenta');return;}
+      await new Promise(ok=>setTimeout(ok,3000));
+    }
+    msg('vinMsg','Tu pago tarda más de lo normal en confirmarse. Recarga esta página en un minuto o escríbenos por WhatsApp.','err');
+  }
+
+  // ===== Pintar panel =====
+  function pintar(d){
+    datos=d; vista('vPanel');
+    $('pNegocio').textContent=d.negocio||'Tu negocio';
+    $('pPlan').textContent='Plan '+((d.plan&&d.plan.nombre)||'');
+    const est={demo:['Demo gratis','warn'],activo:['Agente encendido','ok'],pendiente_conexion:['Falta conectar WhatsApp','warn'],pendiente_entrenamiento:['Falta entrenar','warn'],suspendido:['Suspendido por pago','err'],cancelado:['Cancelado','err']};
+    let e=est[d.estado]||['Configurando','warn']; if(d.estado==='activo'&&!d.activo)e=['Agente en pausa','warn'];
+    $('pEstado').textContent=e[0];$('pEstado').className='ap-pill '+e[1];
+    if(d.gracia_hasta&&d.estado!=='suspendido')msg('pAviso','No pudimos cobrar tu plan. Actualiza tu tarjeta antes del '+fechaDia(d.gracia_hasta)+' para que tu agente no se pause.','err');
+    else if(d.estado==='suspendido')msg('pAviso','Tu agente está pausado porque no se pudo cobrar tu plan. Actualiza tu tarjeta en "Mi plan" y se reactiva solo.','err');
+    else if(d.revision_giro)msg('pAviso','Tu giro requiere revisión manual antes de activar el agente (WhatsApp no permite ciertos productos). Te contactamos en menos de 24 h.','err');
+    else msg('pAviso','');
+    pintarDemo(d);
+    const u=d.uso||{}, t=d.totales||{};
+    $('kContactos').textContent=(u.contactos||0)+' / '+(u.limite||0);
+    $('kLeads').textContent=t.leads||0;$('kCalientes').textContent=t.calientes||0;$('kMsj').textContent=t.mensajes_7d||0;contarCitasHoy();
+    pintarPasos(d); pintarNegocio(d); pintarPlan(d); pintarCoex(d);
+    pintarQuedan();
+    const pipe=d.plan&&d.plan.funciones&&d.plan.funciones.pipeline; $('clEtapa').classList.toggle('ap-hide',!pipe);
+  }
+
+  // ===== Demo sin pago =====
+  function pintarQuedan(){
+    if(esDemo()){const q=(datos.demo&&datos.demo.restantes)||0;$('prQuedan').textContent=q>0?('Te quedan '+q+' de '+((datos.demo&&datos.demo.limite)||10)+' respuestas de prueba.'):'Ya usaste tus respuestas de prueba.';}
+    else $('prQuedan').textContent='Te quedan '+Math.max(0,40-((datos&&datos.pruebas_hoy)||0))+' pruebas hoy.';
+  }
+  function pintarDemo(d){
+    const demo=d.estado==='demo', dm=d.demo||{};
+    $('demoBox').classList.toggle('ap-hide',!demo); $('prActivar').classList.toggle('ap-hide',!demo); $('kpis').classList.toggle('ap-hide',demo);
+    ['clientes','citas','plan'].forEach(t=>document.querySelector('.ap-tab[data-t="'+t+'"]').classList.toggle('ap-hide',demo));
+    $('pPlan').classList.toggle('ap-hide',demo);
+    if(demo){
+      $('demoPagar').href=ligaActivar(); $('prActivar').href=ligaActivar();
+      const vence=dm.expira?new Date(dm.expira).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+      if(dm.vencido){$('demoTit').textContent='Tu demo gratis terminó';$('demoTxt').textContent='Activa tu agente y sigue donde te quedaste: lo que ya escribiste de tu negocio se conserva. $149 el primer mes y después $490. Cancelas cuando quieras.';}
+      else if(!(dm.restantes>0)){$('demoTit').textContent='Ya usaste tus 10 respuestas de prueba';$('demoTxt').textContent='Activa tu agente para conectarlo a tu WhatsApp y que atienda a tus clientes 24/7. Lo que ya escribiste se conserva.';}
+      else{$('demoTit').textContent='Estás en tu demo gratis';$('demoTxt').textContent='1) Escribe qué vendes en "Mi negocio". 2) Pruébalo como si fueras tu cliente: te quedan '+dm.restantes+' respuestas'+(vence?' (hasta el '+vence+')':'')+'. Si te gusta, actívalo y lo conectas a tu WhatsApp hoy mismo.';}
+      const act=document.querySelector('.ap-tab.on'); if(act&&['clientes','citas','plan'].includes(act.dataset.t))tab('inicio');
+    }
+    $('credBox').classList.toggle('ap-hide',!(d.acceso_provisional&&!demo));
+    if(d.acceso_provisional&&!demo&&!$('credCorreo').value)$('credCorreo').value=d.correo||'';
+  }
+  $('credBtn').onclick=async()=>{
+    const correo=$('credCorreo').value.trim().toLowerCase(), p1=$('credPass').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo))return msg('credMsg','Escribe un correo válido.','err');
+    if(p1.length<8)return msg('credMsg','La contraseña debe tener al menos 8 caracteres.','err');
+    if(p1!==$('credPass2').value)return msg('credMsg','Las contraseñas no coinciden.','err');
+    $('credBtn').disabled=true;
+    try{
+      const {data:{session}}=await sb.auth.getSession();
+      const r=await fetch(DEMO_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+((session&&session.access_token)||'')},body:JSON.stringify({accion:'credenciales',correo,password:p1})});
+      const x=await r.json();
+      if(x.ok){await sb.auth.refreshSession().catch(()=>{});msg('credMsg','Listo. A partir de ahora entras con '+correo+' y tu contraseña.','ok');setTimeout(()=>{$('credBox').classList.add('ap-hide');recargar();},2500);}
+      else{const m={correo_en_uso:'Ese correo ya tiene una cuenta. Usa otro o escríbenos por WhatsApp.',correo_invalido:'Escribe un correo válido.',clave_corta:'La contraseña debe tener entre 8 y 72 caracteres.',falta_pago:'Todavía no se confirma tu pago. Espera un minuto y vuelve a intentar.',ya_tiene_acceso:'Ya tienes tu acceso con correo y contraseña.'};msg('credMsg',m[x.motivo]||'No se pudo guardar. Intenta de nuevo.','err');}
+    }catch(e){msg('credMsg','No hay conexión. Intenta de nuevo.','err');}
+    $('credBtn').disabled=false;
+  };
+
+  // 16-nov-2026: conexión automática de WhatsApp (Embedded Signup de Meta, app Incubadora Agentes IA).
+  let waCfg; let waSesion={};
+  async function cargarWaCfg(){try{const r=await sb.rpc('crm_wa_config');waCfg=(r.data&&r.data.ok&&r.data.activo)?r.data:null;}catch(e){waCfg=null;}}
+  function cargarFbSdk(cfg){return new Promise((res,rej)=>{
+    if(window.FB){return res();}
+    window.fbAsyncInit=function(){FB.init({appId:cfg.app_id,autoLogAppEvents:true,xfbml:false,version:cfg.graph_version||'v25.0'});res();};
+    const s=document.createElement('script');s.src='https://connect.facebook.net/es_LA/sdk.js';s.async=true;s.defer=true;s.crossOrigin='anonymous';
+    s.onerror=()=>rej(new Error('sdk'));document.head.append(s);
+    setTimeout(()=>{if(!window.FB)rej(new Error('timeout'));},15000);
+  });}
+  window.addEventListener('message',ev=>{
+    let host='';try{host=new URL(ev.origin).hostname;}catch(e){return;}
+    if(!/(^|\.)facebook\.com$/.test(host))return;
+    let d;try{d=typeof ev.data==='string'?JSON.parse(ev.data):ev.data;}catch(e){return;}
+    if(!d||d.type!=='WA_EMBEDDED_SIGNUP')return;
+    if(/^FINISH/.test(String(d.event||'')))waSesion=Object.assign({},d.data||{});
+    else if(d.event==='CANCEL')waSesion={cancel:true};
+  });
+  async function enviarConexion(code,btn,modo){
+    if(!waSesion.waba_id||(modo!=='coexistencia'&&!waSesion.phone_number_id)){btn.disabled=false;return msg('pAviso','Meta no nos mandó los datos de tu número. Intenta de nuevo o usa "Conectar con ayuda".','err');}
+    msg('pAviso','Conectando tu número… no cierres esta página.','info');
+    try{
+      const {data:{session}}=await sb.auth.getSession();
+      const r=await fetch(SB_URL+'/functions/v1/wa-conectar',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+((session&&session.access_token)||''),'apikey':SB_KEY},
+        body:JSON.stringify({code,waba_id:waSesion.waba_id,phone_number_id:waSesion.phone_number_id,business_id:waSesion.business_id||null,modo:modo})});
+      let x={};try{x=await r.json();}catch(e){}
+      if(x.ok){await recargar();msg('pAviso','¡Listo! Tu WhatsApp '+(x.numero||'')+' quedó conectado.'+(x.coexistencia?' Sigue usando tu app de WhatsApp Business como siempre y déjala abierta unos minutos para que termine de sincronizar.':'')+' Ahora enciende tu agente.','ok');return;}
+      const m={numero_en_uso:'Ese número ya está conectado en otra cuenta.',meta_numero_de_la_cuenta:'Meta no nos dio tu número. Intenta de nuevo o usa "Conectar con ayuda".',no_disponible:'La conexión automática aún no está disponible. Usa "Conectar con ayuda".',sin_sesion:'Tu sesión expiró. Vuelve a entrar.'};
+      msg('pAviso',m[x.motivo]||('No se pudo conectar ('+(x.motivo||r.status)+'). Escríbenos y lo resolvemos.'),'err');
+    }catch(e){msg('pAviso','Se perdió la conexión. Revisa tu internet e inténtalo de nuevo.','err');}
+    btn.disabled=false;
+  }
+  async function conectarWhatsApp(btn,modo){
+    modo=modo==='coexistencia'?'coexistencia':'nuevo';
+    btn.disabled=true;msg('pAviso','Abriendo Meta…','info');
+    try{await cargarFbSdk(waCfg);}catch(e){btn.disabled=false;return msg('pAviso','No se pudo abrir Meta. Desactiva bloqueadores de anuncios y vuelve a intentar.','err');}
+    waSesion={};
+    FB.login(function(resp){
+      const code=resp&&resp.authResponse&&resp.authResponse.code;
+      if(!code){btn.disabled=false;return msg('pAviso',waSesion.cancel?'Cancelaste la conexión. Puedes intentarlo cuando quieras.':'No se terminó la conexión con Meta. Puedes intentarlo de nuevo.','err');}
+      let n=0;const t=setInterval(()=>{n++;if((waSesion.waba_id&&(modo==='coexistencia'||waSesion.phone_number_id))||n>=24){clearInterval(t);enviarConexion(code,btn,modo);}},250);
+    },{config_id:waCfg.config_id,response_type:'code',override_default_response_type:true,extras:Object.assign({setup:{},sessionInfoVersion:'3'},waCfg.extras||{},{featureType:modo==='coexistencia'?'whatsapp_business_app_onboarding':''})});
+  }
+
+  function pintarCoex(d){
+    const w=d.whatsapp||{}, on=!!(w.conectado&&w.coexistencia);
+    $('coexCard').classList.toggle('ap-hide',!on); if(!on)return;
+    const h=String(w.pausa_horas||8); $('coexHoras').value=[...$('coexHoras').options].some(o=>o.value===h)?h:'8';
+    $('coexContactos').checked=!!w.ignorar_contactos;
+    $('coexNum').textContent=(w.contactos_guardados||0)>0?('Tienes '+w.contactos_guardados+' contactos guardados. El agente solo contesta a números que no tienes guardados (si alguno ya era tu cliente en este panel, sí lo atiende).'):'Tus contactos se cargan unos minutos después de conectar. Deja abierta tu app de WhatsApp Business.';
+  }
+  $('coexGuardar').onclick=async()=>{
+    $('coexGuardar').disabled=true;
+    try{const r=await sb.rpc('crm_coex_config',{p_ignorar_contactos:$('coexContactos').checked,p_horas:parseInt($('coexHoras').value,10)});
+      msg('coexMsg',(r.data&&r.data.ok)?'Guardado.':'No se pudo guardar. Intenta de nuevo.',(r.data&&r.data.ok)?'ok':'err');}
+    catch(e){msg('coexMsg','No hay conexión. Intenta de nuevo.','err');}
+    $('coexGuardar').disabled=false;
+  };
+
+  function pintarPasos(d){
+    const c=d.negocio_cfg||{}, info=(c.descripcion||'').length>=30&&(c.productos||'').length>=20, wa=d.whatsapp&&d.whatsapp.conectado, on=d.estado==='activo'&&d.activo;
+    const demo=d.estado==='demo', dm=d.demo||{};
+    const pasos=demo?[
+      {ok:info,t:'Entrena a tu agente',s:info?'Listo. Puedes mejorarlo cuando quieras.':'Escribe qué vendes y tus precios en "Mi negocio". Toma 5 minutos.',a:info?null:['Llenar ahora','negocio']},
+      {ok:(dm.restantes||0)<(dm.limite||10)&&info,t:'Pruébalo',s:'Platica con tu agente como si fueras tu cliente. Te quedan '+(dm.restantes||0)+' respuestas de prueba.',a:info&&(dm.restantes||0)>0?['Probar','probar']:null},
+      {ok:false,t:'Actívalo',s:'$149 el primer mes y después $490 al mes. Sin contrato: cancelas cuando quieras. Lo que ya escribiste se conserva.',pagar:true},
+      {ok:false,t:'Conecta tu WhatsApp',s:'Se habilita al activar. Lo conectas tú mismo con Meta en unos 3 minutos (tu mismo número o uno nuevo).'},
+      {ok:false,t:'Enciende tu agente',s:'Y empieza a atender a tus clientes 24/7.'}
+    ]:[
+      {ok:true,t:'Pago confirmado',s:'Tu plan '+((d.plan&&d.plan.nombre)||'')+' está activo.'},
+      {ok:info,t:'Entrena a tu agente',s:info?'Listo. Puedes mejorarlo cuando quieras.':'Escribe qué vendes y tus precios en "Mi negocio".',a:info?null:['Llenar ahora','negocio']},
+      {ok:(d.pruebas_hoy||0)>0&&info,t:'Pruébalo',s:'Platica con tu agente como si fueras cliente.',a:info?['Probar','probar']:null},
+      {ok:wa,t:'Conecta tu WhatsApp',s:wa?('Conectado'+(d.whatsapp.numero?': '+d.whatsapp.numero:'')+(d.whatsapp.coexistencia?' (tu mismo WhatsApp Business).':'.')):(waCfg?('Conéctalo tú mismo con Meta en unos 3 minutos. Elige cómo:'+(waCfg.prueba?' [modo prueba]':'')):'Estamos habilitando la conexión automática con Meta. Mientras tanto te ayudamos a conectarlo sin costo.'),
+        wabtn:!wa&&!!waCfg, link:wa?null:['Conectar con ayuda',WA_SOPORTE+encodeURIComponent('Hola, ya pagué mi plan y quiero conectar mi WhatsApp. Mi negocio: '+(d.negocio||''))]},
+      {ok:on,t:'Enciende tu agente',s:on?'Tu agente está atendiendo a tus clientes 24/7.':'Cuando completes los pasos anteriores.',btn:true}
+    ];
+    if(!demo&&waCfg===undefined&&!wa){waCfg=null;cargarWaCfg().then(()=>{if(waCfg)pintarPasos(d);});}
+    const ul=$('pasos'); ul.innerHTML='';
+    let actual=pasos.findIndex(p=>!p.ok);
+    pasos.forEach((p,i)=>{
+      const li=document.createElement('li');
+      const dot=document.createElement('div'); dot.className='ap-dot'+(p.ok?' done':(i===actual?' now':'')); dot.textContent=p.ok?'✓':String(i+1);
+      const box=document.createElement('div'); box.style.flex='1';
+      const st=document.createElement('strong'); st.textContent=p.t; const em=document.createElement('em'); em.textContent=p.s;
+      box.append(st,em);
+      if(p.pagar){const a=document.createElement('a');a.className='ap-b act';a.style.marginTop='8px';a.textContent='Activar mi agente · $149';a.href=ligaActivar();box.append(document.createElement('br'),a);}
+      if(p.a){const b=document.createElement('button');b.className='ap-b sec';b.style.marginTop='8px';b.textContent=p.a[0];b.onclick=()=>tab(p.a[1]);box.append(document.createElement('br'),b);}
+      if(p.wabtn){
+        const g=document.createElement('div');g.className='ap-opc';
+        const opc=[];
+        if(waCfg.coexistencia!==false)opc.push(['coexistencia','Usar mi mismo WhatsApp Business','Tu número de siempre. Sigues contestando desde tu celular y el agente se calla en los chats donde tú respondes. Necesitas la app WhatsApp Business actualizada.']);
+        opc.push(['nuevo','Usar un número nuevo','Un chip o número que no tenga WhatsApp. Tus pláticas personales quedan aparte y el agente atiende solo ese número.']);
+        opc.forEach(o=>{const b=document.createElement('button');b.type='button';const t=document.createElement('b');t.textContent=o[1];const sm=document.createElement('small');sm.textContent=o[2];b.append(t,sm);
+          b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.disabled=true);conectarWhatsApp({set disabled(v){g.querySelectorAll('button').forEach(x=>x.disabled=v);}},o[0]);};g.append(b);});
+        const ay=document.createElement('div');ay.className='ap-ayuda';
+        ay.textContent='Tips: si Meta te pide un sitio web y no tienes, pon el link de tu página de Facebook o tu Instagram. Si te pide confirmar tu identidad, complétalo y espera en esa ventana; no pidas otro código. Con tu mismo número, Meta te pedirá confirmar en tu app de WhatsApp Business (escanear un código QR).';
+        box.append(g,ay);
+      }
+      if(p.link){const a=document.createElement('a');a.className='ap-b sec';a.style.marginTop='8px';a.textContent=p.link[0];a.href=p.link[1];a.target='_blank';a.rel='noopener';box.append(document.createElement('br'),a);}
+      if(p.btn){
+        const b=document.createElement('button'); b.className='ap-b'+(on?' sec':' ok'); b.style.marginTop='8px';
+        b.textContent=on?'Pausar agente':'Encender agente';
+        b.disabled=!on&&!(info&&wa)||d.estado==='suspendido'||d.estado==='cancelado';
+        b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('crm_activar',{p_encender:!on});const x=r.data||{};
+          if(!x.ok){const m={sin_whatsapp:'Primero conecta tu WhatsApp.',falta_info:'Completa la información de tu negocio.',revision_giro:'Tu giro está en revisión.',suspendido:'Actualiza tu pago para reactivar.'};msg('pAviso',m[x.motivo]||'No se pudo cambiar.','err');}
+          await recargar();};
+        box.append(document.createElement('br'),b);
+      }
+      li.append(dot,box); ul.append(li);
+    });
+  }
+
+  function pintarNegocio(d){
+    const c=d.negocio_cfg||{};
+    $('fNegocio').value=d.negocio||'';$('fGiro').value=c.giro||'';$('fDesc').value=c.descripcion||'';$('fProd').value=c.productos||'';
+    $('fHorario').value=c.horario||'';$('fFaqs').value=c.faqs||'';$('fReglas').value=c.reglas||'';
+    $('fTel').value=(d.telefono_dueno||'').replace(/^52/,'');
+    const sel=$('fTono'); if(c.tono&&![...sel.options].some(o=>o.value===c.tono)){const o=document.createElement('option');o.textContent=c.tono;sel.append(o);} sel.value=c.tono||sel.options[0].value;
+  }
+  $('btnGuardar').onclick=async()=>{
+    if($('fDesc').value.trim().length<30)return msg('negMsg','Describe tu negocio con un poco más de detalle (mínimo 30 caracteres).','err');
+    if($('fProd').value.trim().length<20)return msg('negMsg','Agrega tus productos o servicios con precios.','err');
+    const tel=$('fTel').value.replace(/\D/g,''); if(tel.length!==10&&tel.length!==12)return msg('negMsg','Escribe tu WhatsApp a 10 dígitos.','err');
+    $('btnGuardar').disabled=true;
+    const r=await sb.rpc('crm_guardar_negocio',{p:{negocio:$('fNegocio').value,giro:$('fGiro').value,descripcion:$('fDesc').value,productos:$('fProd').value,
+      horario:$('fHorario').value,faqs:$('fFaqs').value,tono:$('fTono').value,reglas:$('fReglas').value,telefono_dueno:tel}});
+    $('btnGuardar').disabled=false;
+    if(r.error)return msg('negMsg','No se pudo guardar. Intenta de nuevo.','err');
+    msg('negMsg',r.data&&r.data.revision?'Guardado. Tu giro requiere revisión manual antes de activar el agente.':'Guardado. Tu agente ya usa esta información.',r.data&&r.data.revision?'err':'ok');
+    await recargar();
+  };
+
+  // ===== Fotos del agente (19-nov-2026) =====
+  const BUCKET_IMG='agente-imagenes'; let imgDatos=null;
+  async function cargarImagenes(){
+    const L=$('imgLista'); if(!L)return;
+    let d=null; try{const r=await sb.rpc('crm_imagenes');d=r.data;}catch(e){}
+    if(!d||!d.ok){L.innerHTML='';return;}
+    imgDatos=d; const arr=d.imagenes||[];
+    $('imgCuenta').textContent=arr.length+' de '+d.limite+' fotos o PDF';
+    $('imgSubir').disabled=arr.length>=d.limite;
+    L.innerHTML='';
+    if(!arr.length){L.innerHTML='<div class="ap-empty" style="grid-column:1/-1">Todavía no subes fotos ni PDF.</div>';return;}
+    arr.forEach(im=>{
+      const k=document.createElement('div'); k.className='ap-img'+(im.activo?'':' off');
+      const esPdf=im.tipo==='pdf'; let ph;
+      if(esPdf){ph=document.createElement('a');ph.className='ph pdf';ph.href=im.url;ph.target='_blank';ph.rel='noopener';ph.title='Abrir PDF';ph.append('📄 PDF');if(im.bytes){const z=document.createElement('small');z.textContent=im.bytes>=104858?(im.bytes/1048576).toFixed(1)+' MB':Math.max(1,Math.round(im.bytes/1024))+' KB';ph.append(z);}}
+      else{ph=document.createElement('div'); ph.className='ph'; ph.style.backgroundImage='url("'+encodeURI(im.url)+'")';}
+      const bd=document.createElement('div'); bd.className='bd';
+      const n=document.createElement('b'); n.textContent=im.nombre;
+      const ds=document.createElement('span'); ds.textContent=im.descripcion;
+      const st=document.createElement('span'); st.textContent=(im.activo?'':'En pausa · ')+(im.enviada_veces?('Enviada '+im.enviada_veces+(im.enviada_veces===1?' vez':' veces')):'Aún no se envía');
+      const ac=document.createElement('div'); ac.className='ac';
+      const bt=(t,cls,fn)=>{const x=document.createElement('button');x.type='button';x.className='ap-b '+cls;x.textContent=t;x.onclick=fn;ac.append(x);};
+      bt('Editar','sec',()=>{
+        bd.innerHTML='';
+        const iN=document.createElement('input'); iN.maxLength=60; iN.value=im.nombre; iN.setAttribute('aria-label','Nombre');
+        const iD=document.createElement('textarea'); iD.maxLength=300; iD.value=im.descripcion; iD.setAttribute('aria-label','Descripción');
+        const a2=document.createElement('div'); a2.className='ac';
+        const g=document.createElement('button'); g.type='button'; g.className='ap-b'; g.textContent='Guardar';
+        g.onclick=async()=>{g.disabled=true;const r=await sb.rpc('crm_imagen_editar',{p_id:im.id,p_nombre:iN.value,p_descripcion:iD.value,p_activo:null});if(r.error){g.disabled=false;return msg('imgMsg',r.error.message.replace(/^.*?: /,''),'err');}msg('imgMsg',esPdf?'PDF actualizado.':'Foto actualizada.','ok');cargarImagenes();};
+        const c=document.createElement('button'); c.type='button'; c.className='ap-b sec'; c.textContent='Cancelar'; c.onclick=cargarImagenes;
+        a2.append(g,c); bd.append(iN,iD,a2); iN.focus();
+      });
+      bt(im.activo?'Pausar':'Activar','sec',async()=>{await sb.rpc('crm_imagen_editar',{p_id:im.id,p_nombre:null,p_descripcion:null,p_activo:!im.activo});cargarImagenes();});
+      bt('Borrar','sec',async()=>{if(!confirm('¿Borrar '+(esPdf?'el PDF':'la foto')+' "'+im.nombre+'"? Tu agente ya no '+(esPdf?'lo':'la')+' podrá mandar.'))return;const r=await sb.rpc('crm_imagen_borrar',{p_id:im.id});if(r.error)return msg('imgMsg','No se pudo borrar. Intenta de nuevo.','err');try{await sb.storage.from(BUCKET_IMG).remove([r.data.path]);}catch(e){}msg('imgMsg',esPdf?'PDF borrado.':'Foto borrada.','ok');cargarImagenes();});
+      bd.append(n,ds,st,ac); k.append(ph,bd); L.append(k);
+    });
+  }
+  // Reduce la foto en el celular antes de subirla (máx. 1600 px, JPG): sube rápido y WhatsApp la acepta.
+  function reducirImagen(file){
+    return new Promise((ok,no)=>{
+      const url=URL.createObjectURL(file); const img=new Image();
+      img.onload=()=>{const max=1600;let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+        cv.toBlob(b=>b?ok({blob:b,w,h}):no(new Error('no_blob')),'image/jpeg',0.84);};
+      img.onerror=()=>{URL.revokeObjectURL(url);no(new Error('formato'));};
+      img.src=url;
+    });
+  }
+  let imgUrls=[];
+  const esPdfArch=f=>f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
+  $('imgArchivo').addEventListener('change',()=>{
+    const fs=[...$('imgArchivo').files]; const p=$('imgPrev'); imgUrls.forEach(u=>URL.revokeObjectURL(u)); imgUrls=[]; p.innerHTML='';
+    fs.forEach(f=>{const d=document.createElement('div');if(esPdfArch(f)){d.className='pdf';d.append('📄 PDF');const z=document.createElement('small');z.textContent=f.name.slice(0,40);d.append(z);}else{const u=URL.createObjectURL(f);imgUrls.push(u);d.style.backgroundImage='url("'+u+'")';}p.append(d);});
+    $('imgVarias').classList.toggle('ap-hide',fs.length<2);
+    $('imgSubir').textContent=fs.length>1?'Subir '+fs.length+' archivos':'Subir';
+    if(fs[0]&&!$('imgNombre').value.trim())$('imgNombre').value=fs[0].name.replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').replace(/\s*\d+$/,'').slice(0,50);
+  });
+  $('imgSubir').onclick=async()=>{
+    const fs=[...$('imgArchivo').files], nom=$('imgNombre').value.trim(), des=$('imgDesc').value.trim();
+    if(!fs.length)return msg('imgMsg','Elige una o varias fotos, o un PDF.','err');
+    if(nom.length<2)return msg('imgMsg','Ponle un nombre (ej. Menú Kuxul).','err');
+    if(des.length<8)return msg('imgMsg','Describe qué muestran y cuándo mandarlas.','err');
+    const usadas=imgDatos?(imgDatos.imagenes||[]).length:0, lim=imgDatos?imgDatos.limite:10, libres=lim-usadas;
+    if(libres<=0)return msg('imgMsg','Llegaste al máximo de '+lim+' fotos o PDF de tu plan.','err');
+    if(fs.length>libres)return msg('imgMsg','Te quedan '+libres+' de '+lim+' fotos en tu plan. Elige máximo '+libres+'.','err');
+    if(fs.length>3)return msg('imgMsg','Sube máximo 3 archivos juntos (es lo que tu agente puede mandar de un jalón). Si tienes más, súbelos en otro grupo con otro nombre.','err');
+    const grande=fs.find(f=>esPdfArch(f)&&f.size>10*1024*1024); if(grande)return msg('imgMsg','"'+grande.name+'" pesa más de 10 MB. Compáctalo (ej. ilovepdf.com → Comprimir PDF) y vuelve a intentar.','err');
+    const b=$('imgSubir'); b.disabled=true;
+    const tid=(imgDatos&&imgDatos.tenant_id)||(datos&&datos.tenant_id); let ok=0;
+    for(let i=0;i<fs.length;i++){
+      msg('imgMsg','Subiendo '+(fs.length>1?(i+1)+' de '+fs.length:'')+'…','info');
+      const pdf=esPdfArch(fs[i]);
+      let red; try{red=pdf?{blob:new Blob([fs[i]],{type:'application/pdf'}),w:null,h:null}:await reducirImagen(fs[i]);}catch(e){b.disabled=false;cargarImagenes();return msg('imgMsg','No pude leer "'+fs[i].name+'". Prueba con JPG o PNG.'+(ok?' Las anteriores sí se guardaron.':''),'err');}
+      if(!pdf&&red.blob.size>5*1024*1024){b.disabled=false;cargarImagenes();return msg('imgMsg','"'+fs[i].name+'" es muy pesada. Prueba con otra.','err');}
+      const path=tid+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+(pdf?'.pdf':'.jpg');
+      const up=await sb.storage.from(BUCKET_IMG).upload(path,red.blob,{contentType:pdf?'application/pdf':'image/jpeg',upsert:false,cacheControl:'31536000'});
+      if(up.error){b.disabled=false;cargarImagenes();return msg('imgMsg','No se pudo subir "'+fs[i].name+'". Intenta de nuevo.','err');}
+      const nomI=fs.length>1?(nom.slice(0,50)+' ('+(i+1)+' de '+fs.length+')'):nom;
+      const r=await sb.rpc('crm_imagen_guardar',{p_path:path,p_nombre:nomI,p_descripcion:des,p_bytes:red.blob.size,p_ancho:red.w,p_alto:red.h});
+      if(r.error){try{await sb.storage.from(BUCKET_IMG).remove([path]);}catch(e){}b.disabled=false;cargarImagenes();return msg('imgMsg',(r.error.message||'No se pudo guardar.').replace(/^.*?: /,''),'err');}
+      ok++;
+    }
+    $('imgArchivo').value='';$('imgNombre').value='';$('imgDesc').value='';$('imgPrev').innerHTML='';$('imgVarias').classList.add('ap-hide');$('imgSubir').textContent='Subir';
+    const fueronPdf=fs.every(esPdfArch);
+    msg('imgMsg',(ok>1?'Listo, '+ok+' archivos guardados juntos. Tu agente los manda juntos.':(fueronPdf?'Listo. Tu agente ya puede mandar este PDF.':'Listo. Tu agente ya puede mandar esta foto.'))+' Pruébalo en "Probar agente": pídeselo como lo haría un cliente.','ok');
+    b.disabled=false; cargarImagenes();
+  };
+
+  // ===== Probador =====
+  function burbuja(cont,rol,txt,cuando,origen){const b=document.createElement('div');b.className='ap-bub '+(rol==='user'?'u':(origen==='celular'?'h':'a'));
+    if(origen==='celular'){const q=document.createElement('span');q.className='quien';q.textContent='Tú, desde tu celular';b.append(q,document.createTextNode(txt));}else b.textContent=txt;if(cuando){const t=document.createElement('time');t.textContent=fecha(cuando);b.append(t);}cont.append(b);cont.scrollTop=cont.scrollHeight;}
+  async function probar(){
+    const txt=$('prTxt').value.trim(); if(!txt)return;
+    const c=datos&&datos.negocio_cfg||{}; if((c.descripcion||'').length<30){tab('negocio');return msg('negMsg','Primero guarda la información de tu negocio.','err');}
+    if(!prHist.length)$('prChat').innerHTML='';
+    prHist.push({role:'user',content:txt}); burbuja($('prChat'),'user',txt); $('prTxt').value=''; $('prBtn').disabled=true; msg('prMsg','');
+    try{
+      const {data:{session}}=await sb.auth.getSession();
+      const r=await fetch(PROBADOR,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:session.access_token,mensajes:prHist})});
+      const d=await r.json();
+      if(!d.ok){prHist.pop();const m={tope_pruebas:'Llegaste al límite de 40 pruebas por hoy. Mañana puedes seguir.',sesion_invalida:'Tu sesión expiró. Recarga la página.',tope_demo:'Usaste tus 10 respuestas de prueba. Activa tu agente ($149 el primer mes) para conectarlo a tu WhatsApp y seguir.',demo_vencido:'Tu demo gratis terminó. Activa tu agente ($149 el primer mes) y sigue donde te quedaste.'};if(d.error==='tope_demo'||d.error==='demo_vencido')recargar();return msg('prMsg',m[d.error]||'El agente no respondió. Intenta de nuevo.','err');}
+      const fotos=Array.isArray(d.imagenes)?d.imagenes:[];
+      const fo=fotos.filter(f=>f.tipo!=='pdf'),pd=fotos.filter(f=>f.tipo==='pdf');
+      prHist.push({role:'assistant',content:d.respuesta+(fo.length?'\n\n📷 Foto enviada: '+fo.map(f=>f.nombre).join(', '):'')+(pd.length?'\n\n📄 PDF enviado: '+pd.map(f=>f.nombre).join(', '):'')}); burbuja($('prChat'),'assistant',d.respuesta);
+      fotos.forEach(f=>{const b=document.createElement('div');b.className='ap-bub a';if(f.tipo==='pdf'){const a=document.createElement('a');a.className='ap-doc';a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent='📄 '+(f.nombre||'Documento')+'.pdf';b.append(a);$('prChat').append(b);return;}const im=document.createElement('img');im.src=f.url;im.alt=f.nombre||'Foto';im.loading='lazy';im.onload=()=>{$('prChat').scrollTop=$('prChat').scrollHeight;};b.append(im);$('prChat').append(b);});
+      $('prChat').scrollTop=$('prChat').scrollHeight;
+      datos.pruebas_hoy=(datos.pruebas_hoy||0)+1; if(esDemo()&&datos.demo){datos.demo.restantes=Math.max(0,(datos.demo.restantes||0)-1);pintarDemo(datos);pintarPasos(datos);if(!datos.demo.restantes)msg('prMsg','Esa fue tu última respuesta de prueba. ¿Te gustó? Actívalo y lo conectas a tu WhatsApp hoy.','info');} pintarQuedan();
+    }catch(e){prHist.pop();msg('prMsg','No hay conexión. Intenta de nuevo.','err');}
+    finally{$('prBtn').disabled=false;$('prTxt').focus();}
+  }
+  $('prBtn').onclick=probar; $('prTxt').addEventListener('keydown',e=>{if(e.key==='Enter')probar();});
+  $('prReset').onclick=()=>{prHist=[];$('prChat').innerHTML='<div class="ap-empty">Escribe un mensaje para empezar.</div>';msg('prMsg','');};
+
+  // ===== Clientes =====
+  let tBus=null;
+  async function cargarLeads(){
+    const r=await sb.rpc('crm_leads',{p_buscar:$('clBuscar').value.trim()||null,p_estado:$('clEstado').value||null,p_limite:200});
+    const L=$('clLista'); L.innerHTML='';
+    const arr=r.data||[];
+    if(!arr.length){L.innerHTML='<div class="ap-empty">No hay clientes con ese filtro todavía.</div>';return;}
+    const etq={caliente:['Listo para comprar','ok'],escalado:['Pidió asesor','err'],respondio:['Respondió',''],nuevo:['Nuevo','']};
+    arr.forEach(l=>{
+      const d=document.createElement('div'); d.className='ap-lead'+(leadSel===l.id?' on':'');
+      const s=document.createElement('strong'); s.textContent=l.nombre||l.telefono;
+      const p=document.createElement('span'); const e=etq[l.estado]||[l.estado||'',''];
+      p.textContent=(l.pausado?'Tú atiendes · ':'')+(e[0]?e[0]+' · ':'')+fecha(l.ultimo);
+      const u=document.createElement('span'); u.style.display='block'; u.textContent=l.ultima_respuesta||'';
+      d.append(s,p,u); d.onclick=()=>verLead(l); L.append(d);
+    });
+  }
+  async function verLead(l){
+    leadSel=l.id; [...$('clLista').children].forEach(x=>x.classList.remove('on'));
+    $('clVacio').classList.add('ap-hide'); $('clInfo').classList.remove('ap-hide');
+    $('clNombre').textContent=l.nombre||'Cliente'; $('clTel').textContent='+'+l.telefono;
+    $('clWa').href='https://wa.me/'+l.telefono; $('clEtapa').value=l.etapa||'nuevo';
+    $('clEtapa').onchange=async()=>{await sb.rpc('crm_lead_etapa',{p_lead:l.id,p_etapa:$('clEtapa').value});};
+    const c=$('clChat'); c.innerHTML='<div class="ap-empty">Cargando…</div>';
+    const r=await sb.rpc('crm_chat',{p_lead:l.id}); c.innerHTML='';
+    (r.data||[]).forEach(m=>burbuja(c,m.rol==='user'?'user':'assistant',m.mensaje,m.creado,m.origen));
+    pintarPausa(l);
+    if(!(r.data||[]).length)c.innerHTML='<div class="ap-empty">Sin mensajes.</div>';
+    if(window.innerWidth<720)$('clDetalle').scrollIntoView({behavior:'smooth'});
+  }
+  function pintarPausa(l){
+    const box=$('clPausa'), coex=!!(datos&&datos.whatsapp&&datos.whatsapp.coexistencia);
+    box.classList.toggle('ap-hide',!coex); if(!coex)return; box.innerHTML='';
+    const t=document.createElement('span'), b=document.createElement('button'); b.type='button'; b.className='ap-b sec'; b.style.margin='0';
+    if(l.pausado){t.textContent=l.pausado_hasta?('Tú estás atendiendo este chat. El agente vuelve a contestar el '+fecha(l.pausado_hasta)):'El agente está en pausa en este chat hasta que lo reactives.';b.textContent='Que el agente vuelva a contestar';}
+    else{t.textContent='El agente atiende este chat.';b.textContent='Yo atiendo este chat';}
+    b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('crm_agente_chat',{p_lead:l.id,p_accion:l.pausado?'reanudar':'pausar'});
+      if(r.data&&r.data.ok){l.pausado=!!r.data.pausado;l.pausado_hasta=null;pintarPausa(l);cargarLeads();}else{b.disabled=false;}};
+    box.append(t,b);
+  }
+  $('clBuscar').addEventListener('input',()=>{clearTimeout(tBus);tBus=setTimeout(cargarLeads,350);});
+  $('clEstado').onchange=cargarLeads;
+
+  // ===== Citas y pedidos =====
+  const hoyMx=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());
+  const diaLargo=f=>{const d=new Date(f+'T12:00:00');const t=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(d).replace(',','');return t.charAt(0).toUpperCase()+t.slice(1);};
+  const ESTCP={pendiente:['Por confirmar','warn'],confirmada:['Confirmado','ok'],hecha:['Hecho','ok'],cancelada:['Cancelado','err']};
+  // 19-nov-2026 (Kuxul): vista de calendario por mes. Tocas un día y abajo ves sus citas y pedidos.
+  let calMes=null, calSel=null, calDatos=[];
+  const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  async function cargarCitas(){
+    const L=$('cpLista'); const vistaSel=$('cpVista').value;
+    $('cpCal').classList.toggle('ap-hide',vistaSel!=='cal'); $('cpVerCal').textContent=vistaSel==='cal'?'📋 Lista':'📅 Calendario';
+    if(vistaSel==='cal')return cargarCalendario();
+    L.innerHTML='<div class="ap-empty">Cargando…</div>';
+    let arr=[]; try{const r=await sb.rpc('crm_citas_pedidos',{p_vista:vistaSel});arr=r.data||[];}catch(e){arr=[];}
+    const tipo=$('cpTipo').value; if(tipo)arr=arr.filter(x=>x.tipo===tipo);
+    if(vistaSel==='todos')arr.sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
+    pintarCitas(arr,L,'Todavía no hay citas ni pedidos. En cuanto tu agente agende o tome uno, aparece aquí.');
+  }
+  async function cargarCalendario(){
+    const hoy=hoyMx(); if(!calMes)calMes=hoy.slice(0,7); if(!calSel)calSel=hoy;
+    const C=$('cpCal'); C.innerHTML='<div class="ap-empty">Cargando…</div>';
+    try{const r=await sb.rpc('crm_citas_pedidos',{p_vista:'mes:'+calMes});calDatos=r.data||[];}catch(e){calDatos=[];}
+    pintarCalendario();
+  }
+  function pintarCalendario(){
+    const C=$('cpCal'); const hoy=hoyMx(); const tipo=$('cpTipo').value;
+    const datosMes=calDatos.filter(x=>x.estado!=='cancelada'&&(!tipo||x.tipo===tipo));
+    const [y,m]=calMes.split('-').map(Number); const primero=new Date(y,m-1,1); const dias=new Date(y,m,0).getDate();
+    const off=(primero.getDay()+6)%7; // lunes primero
+    C.innerHTML='';
+    const nav=document.createElement('div'); nav.className='nav';
+    const bAnt=document.createElement('button'); bAnt.type='button'; bAnt.className='ap-b sec'; bAnt.textContent='‹'; bAnt.setAttribute('aria-label','Mes anterior');
+    const bSig=document.createElement('button'); bSig.type='button'; bSig.className='ap-b sec'; bSig.textContent='›'; bSig.setAttribute('aria-label','Mes siguiente');
+    const t=document.createElement('b'); t.textContent=MESES[m-1]+' '+y;
+    const mover=k=>{const d=new Date(y,m-1+k,1);calMes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');calSel=(calMes===hoy.slice(0,7))?hoy:calMes+'-01';cargarCalendario();};
+    bAnt.onclick=()=>mover(-1); bSig.onclick=()=>mover(1);
+    nav.append(bAnt,t,bSig); C.append(nav);
+    const g=document.createElement('div'); g.className='g';
+    ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(n=>{const x=document.createElement('div');x.className='dn';x.textContent=n;g.append(x);});
+    for(let i=0;i<off;i++){const v=document.createElement('div');v.className='d v';g.append(v);}
+    for(let d=1;d<=dias;d++){
+      const f=calMes+'-'+String(d).padStart(2,'0'); const del=datosMes.filter(x=>cubreDia(x,f));
+      const b=document.createElement('button'); b.type='button'; b.className='d'+(f===hoy?' hoy':'')+(f===calSel?' sel':'');
+      const n=document.createElement('span'); n.className='n'; n.textContent=d; b.append(n);
+      const nc=del.filter(x=>x.tipo==='cita').length, np=del.filter(x=>x.tipo==='pedido').length, nr=del.filter(x=>x.tipo==='reserva').length;
+      if(nr){const c=document.createElement('span');c.className='c r';c.textContent=(del.some(x=>x.tipo==='reserva'&&x.espacio_tipo==='hospedaje')?'🛏️ ':'🍽️ ')+nr;b.append(c);}
+      if(nc){const c=document.createElement('span');c.className='c';c.textContent='📅 '+nc;b.append(c);}
+      if(np){const c=document.createElement('span');c.className='c p';c.textContent='🛍️ '+np;b.append(c);}
+      b.setAttribute('aria-label',diaLargo(f)+': '+nr+' reservas, '+nc+' citas, '+np+' pedidos');
+      b.onclick=()=>{calSel=f;pintarCalendario();};
+      g.append(b);
+    }
+    C.append(g);
+    const sel=calDatos.filter(x=>cubreDia(x,calSel)&&(!tipo||x.tipo===tipo));
+    pintarCitas(sel,$('cpLista'),'Nada registrado el '+diaLargo(calSel).toLowerCase()+'. Toca ➕ Agregar para registrar una reserva.',calSel);
+  }
+  // ===== Reservas manuales y espacios (19-nov-2026) =====
+  let espacios=[];
+  const fCorta=f=>{const d=new Date(f+'T12:00:00');return new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(d).replace(',','');};
+  // Una estancia ocupa las noches de la entrada al día antes de la salida; lo demás, solo su día.
+  function cubreDia(x,f){if(!x.fecha)return false;if(x.fecha_fin&&x.fecha_fin>x.fecha)return x.fecha<=f&&f<x.fecha_fin;return x.fecha===f;}
+  function etiquetaTipo(c){if(c.tipo==='reserva')return c.espacio_tipo==='hospedaje'?'🛏️ Reserva':'🍽️ Reserva';return c.tipo==='cita'?'📅 Cita':'🛍️ Pedido';}
+  function detalleReserva(c){const p=[];if(c.espacio)p.push(c.espacio);if(c.fecha_fin)p.push('Entrada '+fCorta(c.fecha)+' → salida '+fCorta(c.fecha_fin));if(c.huespedes)p.push(c.huespedes+(c.huespedes==1?' persona':' personas'));const t=c.detalle||c.resumen||'';if(t&&!p.length)return t;if(t&&c.origen==='manual')p.push(t);if(c.notas)p.push('📝 '+c.notas);return p.join(' · ')||t;}
+  async function cargarEspacios(){try{const r=await sb.rpc('crm_espacios');espacios=r.data||[];}catch(e){espacios=[];}pintarEspacios();llenarSelEsp();}
+  function llenarSelEsp(sel){const s=$('rfEsp');const v=sel!==undefined?sel:s.value;s.innerHTML='<option value="">'+(espacios.some(e=>e.activo)?'— Elige —':'— Ninguno —')+'</option>';espacios.filter(e=>e.activo).forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.nombre;s.append(o);});s.value=v||'';ajustarForm();}
+  function pintarEspacios(){
+    const L=$('espLista');L.innerHTML='';
+    if(!espacios.length){L.innerHTML='<div class="ap-empty" style="margin-top:8px">Aún no tienes espacios. Agrega tu primera cabaña, habitación o tu restaurante.</div>';return;}
+    const TIP={hospedaje:'Hospedaje',mesa:'Reservaciones con hora',servicio:'Citas'};
+    espacios.forEach(e=>{const k=document.createElement('div');k.className='ap-esp';
+      const i=document.createElement('div');const b=document.createElement('b');b.textContent=e.nombre+(e.activo?'':' (en pausa)');const sm=document.createElement('small');
+      sm.textContent=TIP[e.tipo]+(e.tipo==='mesa'&&e.capacidad?' · aforo '+e.capacidad+' personas por horario':((e.capacidad?' · hasta '+e.capacidad+' personas':'')+(e.cupo>1?(e.tipo==='hospedaje'?' · '+e.cupo+' iguales':' · '+e.cupo+' por horario'):'')))+(e.hora_entrada?' · entrada '+e.hora_entrada:'')+(e.hora_salida?' · salida '+e.hora_salida:'');
+      i.append(b,sm);const a=document.createElement('div');a.className='acc';
+      const bt=(t,c,fn)=>{const x=document.createElement('button');x.type='button';x.className='ap-b '+c;x.textContent=t;x.onclick=fn;a.append(x);};
+      bt('Editar','sec',()=>{$('espId').value=e.id;$('espNombre').value=e.nombre;$('espTipo').value=e.tipo;$('espCap').value=e.capacidad||'';$('espCupo').value=e.cupo||1;$('espEnt').value=e.hora_entrada||'';$('espSal').value=e.hora_salida||'';$('espCancelar').classList.remove('ap-hide');$('espGuardar').textContent='Guardar cambios';ajustarEsp();$('espNombre').focus();});
+      bt('Borrar','sec',async()=>{if(!confirm('¿Borrar "'+e.nombre+'"? Sus reservas se conservan, pero ya no quedarán ligadas a este espacio.'))return;await sb.rpc('crm_espacio_borrar',{p_id:e.id});cargarEspacios();});
+      k.append(i,a);L.append(k);});
+  }
+  function limpiarEsp(){['espId','espNombre','espCap','espEnt','espSal'].forEach(i=>$(i).value='');$('espCupo').value=1;$('espTipo').value='hospedaje';$('espCancelar').classList.add('ap-hide');$('espGuardar').textContent='Guardar espacio';ajustarEsp();}
+  function ajustarEsp(){const t=$('espTipo').value,h=t==='hospedaje',m=t==='mesa';document.querySelectorAll('.espHosp').forEach(x=>x.classList.toggle('ap-hide',!h));$('espCupoBox').classList.toggle('ap-hide',m);$('espCapLbl').textContent=m?'Aforo: personas que caben al mismo tiempo':'Máximo de personas';$('espCap').placeholder=m?'Ej. 60':'Ej. 4';$('espCupoLbl').textContent=h?'¿Cuántas iguales tienes?':'¿Cuántas citas por horario?';}
+  $('espTipo').onchange=ajustarEsp; $('espCancelar').onclick=limpiarEsp;
+  $('espGuardar').onclick=async()=>{
+    const p={id:$('espId').value||null,nombre:$('espNombre').value,tipo:$('espTipo').value,capacidad:$('espCap').value,cupo:$('espCupo').value,hora_entrada:$('espEnt').value,hora_salida:$('espSal').value};
+    const r=await sb.rpc('crm_espacio_guardar',{p});
+    if(r.error)return msg('espMsg',(r.error.message||'No se pudo guardar.').replace(/^.*?: /,''),'err');
+    msg('espMsg','Guardado. Tu agente ya lo toma en cuenta.','ok');limpiarEsp();cargarEspacios();
+  };
+  $('cpEspBtn').onclick=()=>{const c=$('cpEsp');c.classList.toggle('ap-hide');if(!c.classList.contains('ap-hide')){cargarEspacios();c.scrollIntoView({behavior:'smooth',block:'start'});}};
+  function ajustarForm(){
+    const e=espacios.find(x=>x.id===$('rfEsp').value); const hosp=e&&e.tipo==='hospedaje';
+    $('rfFinBox').classList.toggle('ap-hide',!hosp&&$('rfTipo').value!=='reserva');
+    $('rfFechaLbl').textContent=hosp?'Fecha de entrada *':'Fecha *'; $('rfFinLbl').textContent=hosp?'Fecha de salida *':'Fecha final (si dura varios días)';
+    $('rfHoraBox').classList.toggle('ap-hide',!!hosp);
+    if(e&&e.capacidad)$('rfPers').max=e.capacidad;
+  }
+  $('rfEsp').onchange=ajustarForm; $('rfTipo').onchange=ajustarForm;
+  function abrirReserva(c){
+    const f=$('cpForm'); f.classList.remove('ap-hide'); msg('rfMsg',''); $('rfForzarBox').classList.add('ap-hide');
+    $('rfTit').textContent=c?'Editar '+(c.tipo==='cita'?'cita':c.tipo==='pedido'?'pedido':'reserva'):'Agregar reserva';
+    $('rfId').value=c?c.id:''; $('rfTipo').value=c?c.tipo:'reserva'; $('rfNombre').value=c?(c.nombre||''):'';
+    $('rfTel').value=c&&c.telefono?String(c.telefono).replace(/^52/,''):''; $('rfFecha').value=c&&c.fecha?c.fecha:(calSel||hoyMx());
+    $('rfFin').value=c&&c.fecha_fin?c.fecha_fin:''; $('rfHora').value=c&&c.hora_orden?String(c.hora_orden).slice(0,5):'';
+    $('rfPers').value=c&&c.huespedes?c.huespedes:''; $('rfTotal').value=c&&c.total?c.total:''; $('rfEstado').value=c?c.estado:'confirmada';
+    $('rfDet').value=c&&c.origen==='manual'?(c.detalle||''):(c?(c.detalle||c.resumen||''):''); $('rfNotas').value=c&&c.notas?c.notas:'';
+    cargarEspacios().then(()=>{llenarSelEsp(c?(c.espacio_id||''):(espacios.length===1?espacios[0].id:''));});
+    f.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>$('rfNombre').focus(),300);
+  }
+  async function guardarReserva(forzar){
+    const p={id:$('rfId').value||null,tipo:$('rfTipo').value,espacio_id:$('rfEsp').value||null,nombre:$('rfNombre').value,telefono:$('rfTel').value,
+      fecha:$('rfFecha').value,fecha_fin:$('rfFinBox').classList.contains('ap-hide')?null:($('rfFin').value||null),hora:$('rfHoraBox').classList.contains('ap-hide')?null:($('rfHora').value||null),
+      huespedes:$('rfPers').value||null,total:String($('rfTotal').value).replace(/[^0-9.]/g,'')||null,estado:$('rfEstado').value,detalle:$('rfDet').value,notas:$('rfNotas').value,forzar:!!forzar};
+    if(p.tipo==='reserva'&&!p.espacio_id&&espacios.some(e=>e.activo))return msg('rfMsg','Elige el espacio (tu cabaña o tu restaurante). Así tu agente sabe qué está ocupado.','err');
+    $('rfGuardar').disabled=true;
+    const r=await sb.rpc('crm_reserva_guardar',{p}); $('rfGuardar').disabled=false;
+    if(r.error)return msg('rfMsg',(r.error.message||'No se pudo guardar.').replace(/^.*?: /,''),'err');
+    const d=r.data||{};
+    if(!d.ok&&d.motivo==='empalme'){msg('rfMsg','⚠️ '+(d.espacio||'Ese espacio')+' ya está ocupado en esas fechas'+(d.cupo>1?' (lleno: '+d.ocupados+' de '+d.cupo+')':'')+'. Revisa el calendario o cambia las fechas.','err');$('rfForzarBox').classList.remove('ap-hide');return;}
+    $('rfForzarBox').classList.add('ap-hide'); $('cpForm').classList.add('ap-hide');
+    msg('rfMsg','');
+    if(p.fecha){calMes=p.fecha.slice(0,7);calSel=p.fecha;}
+    cargarCitas(); contarCitasHoy();
+  }
+  $('cpNueva').onclick=()=>abrirReserva(null);
+  $('rfGuardar').onclick=()=>guardarReserva(false); $('rfForzar').onclick=()=>guardarReserva(true);
+  $('rfCancelar').onclick=()=>{$('cpForm').classList.add('ap-hide');};
+
+  function pintarCitas(arr,L,vacio,diaFijo){
+    L.innerHTML='';
+    if(!arr.length){L.innerHTML='<div class="ap-empty"></div>';L.firstChild.textContent=vacio;return;}
+    const hoy=hoyMx(); let ult=null;
+    arr.forEach(c=>{
+      const fd=diaFijo||c.fecha; const clave=fd||'sin';
+      if(clave!==ult){ult=clave;const h=document.createElement('div');h.className='ap-cpdia'+(fd===hoy?' hoy':'');
+        h.textContent=fd?((fd===hoy?'Hoy · ':'')+diaLargo(fd)):'Sin fecha';L.append(h);}
+      const k=document.createElement('div'); k.className='ap-cp'+(c.estado==='cancelada'||c.estado==='hecha'?' x':'')+(c.empalme&&c.estado!=='cancelada'?' emp':'');
+      const h=document.createElement('div'); h.className='h'; h.textContent=c.hora||(c.fecha_fin?'':'—');
+      const tp=document.createElement('small'); tp.textContent=etiquetaTipo(c); h.append(tp);
+      const b=document.createElement('div'); b.className='c';
+      const n=document.createElement('strong'); n.textContent=(c.nombre||c.lead_nombre||'Cliente')+(c.total?' · '+pesos(c.total):'');
+      const e=ESTCP[c.estado]||[c.estado,'']; const pe=document.createElement('span'); pe.className='ap-pill '+e[1]; pe.textContent=e[0]; pe.style.marginLeft='6px'; n.append(pe);
+      const d=document.createElement('p'); d.textContent=detalleReserva(c);
+      if(c.empalme&&c.estado!=='cancelada'){const w=document.createElement('span');w.className='ap-pill err';w.textContent='⚠️ Se empalma con otra reserva';w.style.marginLeft='6px';n.append(w);}
+      const acc=document.createElement('div'); acc.className='acc';
+      const bt=(txt,cls,fn)=>{const x=document.createElement('button');x.type='button';x.className='ap-b '+cls;x.textContent=txt;x.onclick=fn;acc.append(x);};
+      const est=async(v)=>{await sb.rpc('crm_cita_estado',{p_id:c.id,p_estado:v});cargarCitas();contarCitasHoy();};
+      if(c.estado==='pendiente')bt('Confirmar','ok',()=>est('confirmada'));
+      if(c.estado==='pendiente'||c.estado==='confirmada'){bt(c.tipo==='pedido'?'Ya se entregó':'Ya se atendió','sec',()=>est('hecha'));bt('Cancelar','sec',()=>{if(confirm('¿Cancelar '+(c.tipo==='cita'?'esta cita':c.tipo==='pedido'?'este pedido':'esta reserva')+'?'))est('cancelada');});}
+      bt('Editar','sec',()=>abrirReserva(c));
+      if(c.origen==='manual')bt('Borrar','sec',async()=>{if(!confirm('¿Borrar '+(c.nombre||'esta reserva')+'? No se puede deshacer.'))return;const r=await sb.rpc('crm_reserva_borrar',{p_id:c.id});if(r.error)return alert(r.error.message);cargarCitas();contarCitasHoy();});
+      if(c.estado==='cancelada'||c.estado==='hecha')bt('Reabrir','sec',()=>est('pendiente'));
+      if(c.telefono){const wa=document.createElement('a'); wa.className='ap-b ok'; wa.textContent='WhatsApp'; wa.target='_blank'; wa.rel='noopener'; wa.href='https://wa.me/'+c.telefono; acc.append(wa);}
+      if(c.lead_id)bt('Ver plática','sec',()=>{tab('clientes');verLead({id:c.lead_id,nombre:c.lead_nombre||c.nombre,telefono:c.telefono,etapa:null});});
+      b.append(n,d,acc); k.append(h,b); L.append(k);
+    });
+  }
+  async function contarCitasHoy(){
+    try{const r=await sb.rpc('crm_citas_pedidos',{p_vista:'proximos'});const hoy=hoyMx();
+      $('kCitas').textContent=(r.data||[]).filter(x=>x.fecha===hoy&&x.estado!=='cancelada').length;}catch(e){}
+  }
+  $('cpVerCal').onclick=()=>{$('cpVista').value=$('cpVista').value==='cal'?'proximos':'cal';cargarCitas();};
+  $('novFotos').onclick=()=>tab('fotos'); $('novCal').onclick=()=>{$('cpVista').value='cal';tab('citas');};
+  $('cpVista').onchange=cargarCitas; $('cpTipo').onchange=cargarCitas; $('cpRecargar').onclick=cargarCitas;
+  $('kCitasBox').onclick=()=>tab('citas');
+
+  // ===== Plan =====
+  function pintarPlan(d){
+    const u=d.uso||{}, pct=u.limite?Math.min(100,Math.round(100*u.contactos/u.limite)):0;
+    $('plUso').textContent=(u.contactos||0)+' de '+(u.limite||0); $('plDesde').textContent=fechaDia(u.desde);
+    const bar=$('plBar'); bar.style.width=pct+'%'; bar.className=pct>=100?'full':(pct>=80?'warn':'');
+    const mail=encodeURIComponent(d.correo||'');
+    $('plPortal').href=PORTAL+(mail?'?prefilled_email='+mail:'');
+    if(EXTRA.indexOf('http')===0){$('plExtra').href=EXTRA+(mail?'?prefilled_email='+mail:'');}else{$('plExtra').classList.add('ap-hide');}
+    const g=$('plPlanes'); g.innerHTML='';
+    PLANES.forEach(p=>{
+      const k=document.createElement('div'); k.className='ap-kpi'; if(d.plan&&d.plan.clave===p.k)k.style.borderColor='#0B6EA9';
+      const n=document.createElement('strong'); n.textContent=p.n+(d.plan&&d.plan.clave===p.k?' · tu plan':'');
+      const pr=document.createElement('b'); pr.textContent=pesos(p.p); pr.style.margin='4px 0';
+      const sp=document.createElement('span'); sp.textContent=p.c+' contactos/mes · '+p.f.join(' · ');
+      k.append(n,pr,sp); g.append(k);
+    });
+  }
+
+  // ===== Envíos masivos (2-dic-2026) =====
+  let ev=null;
+  const EV_FN=SB_URL+'/functions/v1/plantilla-enviar';
+  const EV_EST={borrador:['Borrador',''],rechazada_revisor:['Corrige antes de mandar','err'],enviando:['Mandando a Meta','warn'],PENDING:['En revisión de Meta','warn'],APPROVED:['Aprobada','ok'],REJECTED:['Rechazada por Meta','err'],PAUSED:['Pausada por Meta','err'],DISABLED:['Desactivada por Meta','err'],IN_APPEAL:['En apelación','warn'],error:['Error al mandar','err']};
+  const EV_MOT={plan_sin_envios:'Tu plan no incluye envíos masivos. Cámbiate a Crecimiento o Pro en "Mi plan".',whatsapp_no_conectado:'Primero conecta tu WhatsApp en "Inicio".',bloqueado:'Los envíos están detenidos en tu cuenta. Escríbenos por WhatsApp.',envios_bloqueados:'Los envíos están detenidos en tu cuenta. Escríbenos por WhatsApp.',falta_permiso:'Marca la casilla de permiso de tus contactos.',falta_nombre:'Ponle nombre al envío.',plantilla_no_existe:'Elige un mensaje.',plantilla_no_enviada_a_meta:'Ese mensaje todavía no se manda a aprobación de Meta.',muchos_envios_abiertos:'Ya tienes 3 envíos abiertos. Termina o espera uno antes de crear otro.',lista_muy_grande:'La lista pasa de 5,000 contactos.',lista_sin_numeros_validos:'La lista no trae teléfonos válidos de México (10 dígitos).',sin_contactos:'No hay contactos a quién mandar.',plantilla_no_aprobada:'Meta todavía no aprueba ese mensaje. Se activa en cuanto lo apruebe.',pausa_automatica:'Este envío se pausó solo para cuidar tu número',terminado:'Ese envío ya terminó.',limite_diario:'Máximo 5 mensajes nuevos a Meta por día.',ya_enviada:'Ese mensaje ya se mandó a Meta.',no_pasa_revision:'Tu mensaje tiene cosas por corregir (abajo).',meta_rechazo_alta:'Meta no aceptó el mensaje',no_autorizado:'No tienes permiso para esto.',sin_sesion:'Tu sesión venció. Vuelve a entrar.'};
+  const evMot=(x)=>(EV_MOT[x.motivo]||'No se pudo. Intenta de nuevo.')+(x.detalle&&['meta_rechazo_alta','pausa_automatica'].includes(x.motivo)?': '+x.detalle:'');
+  function pill(txt,cls){const s=document.createElement('span');s.className='ap-pill '+(cls||'');s.textContent=txt;return s;}
+  function slug(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,45);}
+
+  async function cargarEnvios(){
+    let r=null; try{r=await sb.rpc('crm_envios_panel');}catch(e){}
+    const d=r&&r.data;
+    if(!d||!d.ok){msg('evAviso','No se pudo cargar. Recarga la página.','err');$('evCuerpo').classList.add('ap-hide');return;}
+    ev=d;
+    if(!d.incluido){msg('evAviso','Tu plan no incluye envíos masivos. Cámbiate a Crecimiento ($990) o Pro ($1,990) en "Mi plan" y se activan solos.','info');$('evCuerpo').classList.add('ap-hide');return;}
+    if(d.bloqueado){msg('evAviso','Los envíos están detenidos en tu cuenta. Escríbenos por WhatsApp para revisarlo.','err');}
+    else if(!d.conectado){msg('evAviso','Primero conecta tu WhatsApp en "Inicio". Después aquí creas tus mensajes y envíos.','info');}
+    else msg('evAviso','');
+    $('evCuerpo').classList.remove('ap-hide');
+    const cal={GREEN:['Verde','#12805C'],YELLOW:['Amarilla','#B7791F'],RED:['Roja','#C53030']}[d.calidad]||['Sin calificar','#607086'];
+    $('evCalidad').textContent=cal[0];$('evCalidad').style.color=cal[1];
+    $('evCupo').textContent=(d.usados_24h||0)+' / '+(d.tope||0);
+    $('evContactos').textContent=Number(d.contactos||0).toLocaleString('es-MX');
+    $('evBajas').textContent=d.bajas||0;
+    pintarTpls(); pintarEnvios(); llenarSelects(); costoEnvio();
+  }
+
+  // --- Plantillas ---
+  function pintarTpls(){
+    const L=$('evTplLista'); L.innerHTML='';
+    const arr=(ev&&ev.plantillas)||[];
+    if(!arr.length){L.innerHTML='<div class="ap-empty">Todavía no tienes mensajes. Crea el primero con "Nuevo mensaje".</div>';return;}
+    arr.forEach(p=>{
+      const k=document.createElement('div'); k.className='ap-kpi'; k.style.marginBottom='10px';
+      const top=document.createElement('div'); top.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center';
+      const n=document.createElement('strong'); n.textContent=p.nombre.replace(/_/g,' ');
+      const e=EV_EST[p.estado]||[p.estado,'']; top.append(n,pill(e[0],e[1]));
+      const c=document.createElement('div'); c.style.cssText='white-space:pre-wrap;font-size:14px;color:var(--ap-tx);margin:8px 0'; c.textContent=(p.encabezado_tipo==='texto'&&p.encabezado_texto?p.encabezado_texto+'\n':'')+p.cuerpo+(p.pie?'\n'+p.pie:'');
+      k.append(top,c);
+      if(p.meta_motivo){const MM={PROMOTIONAL:'Meta lo consideró promoción en una categoría que no es de marketing.',INVALID_FORMAT:'Formato inválido (revisa variables, ligas y largo).',ABUSIVE_CONTENT:'Contenido no permitido por las políticas de WhatsApp.',SCAM:'Meta lo consideró posible engaño.',TAG_CONTENT_MISMATCH:'La categoría no coincide con el contenido.',INCORRECT_CATEGORY:'Categoría incorrecta.'};const m=document.createElement('small');m.style.color='var(--ap-er)';m.textContent='Motivo de Meta: '+(MM[p.meta_motivo]||p.meta_motivo);k.append(m);}
+      const ac=document.createElement('div'); ac.className='ap-row'; ac.style.marginTop='8px';
+      const bt=(t,cls,fn)=>{const x=document.createElement('button');x.type='button';x.className='ap-b '+cls;x.textContent=t;x.onclick=fn;ac.append(x);};
+      if(['borrador','rechazada_revisor','error'].includes(p.estado)){bt('Editar','sec',()=>abrirTpl(p,false));}
+      if(['REJECTED','PAUSED','DISABLED'].includes(p.estado)){bt('Corregir como mensaje nuevo','sec',()=>abrirTpl(p,true));}
+      if(['borrador','rechazada_revisor','error','REJECTED'].includes(p.estado)){bt('Borrar','sec',async()=>{if(!confirm('¿Borrar el mensaje "'+p.nombre.replace(/_/g,' ')+'"?'))return;const r=await sb.rpc('crm_plantilla_borrar',{p_id:p.id});if(r.data&&r.data.ok)cargarEnvios();else alert(r.data&&r.data.motivo==='en_uso'?'Ese mensaje ya se usó en un envío.':'No se pudo borrar.');});}
+      if(p.estado==='APPROVED'){bt('Usarlo en un envío','',()=>{abrirEnvio();$('evEnvTpl').value=p.id;costoEnvio();});}
+      if(ac.children.length)k.append(ac);
+      L.append(k);
+    });
+  }
+  function llenarImgs(){
+    const s=$('evTplEncImg'); s.innerHTML='';
+    const im=(ev&&ev.imagenes)||[];
+    if(!im.length){const o=document.createElement('option');o.value='';o.textContent='Primero sube fotos en la pestaña "Fotos"';s.append(o);return;}
+    im.forEach(x=>{const o=document.createElement('option');o.value=x.url;o.textContent=x.nombre;s.append(o);});
+  }
+  function abrirTpl(p,copia){
+    llenarImgs();
+    $('evTplId').value=p&&!copia?p.id:'';
+    $('evTplNombre').value=p?(p.nombre.replace(/_/g,' ')+(copia?' 2':'')):'';
+    $('evTplNombre').disabled=!!(p&&!copia);
+    $('evTplEnc').value=p?p.encabezado_tipo:'ninguno';
+    $('evTplEncTxt').value=p&&p.encabezado_texto||'';
+    if(p&&p.encabezado_imagen_url)$('evTplEncImg').value=p.encabezado_imagen_url;
+    $('evTplCuerpo').value=p?p.cuerpo:'';
+    $('evTplPie').value=p&&p.pie||'';
+    $('evTplRev').innerHTML=''; msg('evTplMsg','');
+    if(p&&p.revision&&!copia)pintarRev(p.revision);
+    encTpl(); prevTpl();
+    $('evTplForm').classList.remove('ap-hide'); $('evTplNombre').focus();
+  }
+  function encTpl(){const v=$('evTplEnc').value;$('evTplEncTxt').classList.toggle('ap-hide',v!=='texto');$('evTplEncImg').classList.toggle('ap-hide',v!=='imagen');prevTpl();}
+  function prevTpl(){
+    const b=$('evTplPrev').firstElementChild; b.innerHTML='';
+    const v=$('evTplEnc').value;
+    if(v==='imagen'&&$('evTplEncImg').value){const i=document.createElement('div');i.style.cssText='height:140px;border-radius:8px;background:#ddd center/cover;margin-bottom:8px';i.style.backgroundImage='url("'+encodeURI($('evTplEncImg').value)+'")';b.append(i);}
+    if(v==='texto'&&$('evTplEncTxt').value.trim()){const h=document.createElement('b');h.textContent=$('evTplEncTxt').value;h.style.display='block';h.style.marginBottom='6px';b.append(h);}
+    const t=document.createElement('div'); t.textContent=($('evTplCuerpo').value||'Tu mensaje…').replace(/\{\{1\}\}/g,'Ana'); b.append(t);
+    if($('evTplPie').value.trim()){const f=document.createElement('div');f.style.cssText='color:#8696a0;font-size:12px;margin-top:6px';f.textContent=$('evTplPie').value;b.append(f);}
+    const bt=document.createElement('div');bt.style.cssText='border-top:1px solid #eee;margin-top:8px;padding-top:8px;text-align:center;color:#0B6EA9;font-weight:700';bt.textContent='No recibir más';b.append(bt);
+    $('evTplLargo').textContent=$('evTplCuerpo').value.length+' / 1024';
+  }
+  function pintarRev(rv){
+    const box=$('evTplRev'); box.innerHTML='';
+    if(!rv)return;
+    const hs=rv.hallazgos||[];
+    if(!hs.length&&rv.ok){const m=document.createElement('div');m.className='ap-msg ok show';m.textContent='Revisado: no vemos problemas. Ya puedes mandarlo a aprobación de Meta.';box.append(m);}
+    hs.forEach(h=>{const m=document.createElement('div');m.className='ap-msg show '+(h.tipo==='error'?'err':'info');m.textContent=(h.tipo==='error'?'Corrige: ':'Sugerencia: ')+h.detalle;box.append(m);});
+    if(rv.texto_sugerido&&rv.texto_sugerido.trim()!==$('evTplCuerpo').value.trim()){
+      const w=document.createElement('div');w.className='ap-kpi';w.style.marginTop='12px';
+      const s=document.createElement('strong');s.textContent='Versión sugerida';
+      const t=document.createElement('div');t.style.cssText='white-space:pre-wrap;font-size:14px;margin:6px 0';t.textContent=rv.texto_sugerido;
+      const u=document.createElement('button');u.type='button';u.className='ap-b sec';u.textContent='Usar esta versión';u.onclick=()=>{$('evTplCuerpo').value=rv.texto_sugerido;prevTpl();};
+      w.append(s,t,u);box.append(w);
+    }
+  }
+  async function guardarTpl(){
+    const nombre=slug($('evTplNombre').value), id=$('evTplId').value, enc=$('evTplEnc').value;
+    if(!id&&nombre.length<3){msg('evTplMsg','Ponle un nombre interno (mínimo 3 letras).','err');return null;}
+    if(enc==='imagen'&&!$('evTplEncImg').value){msg('evTplMsg','Elige una foto o quita el encabezado.','err');return null;}
+    const row={encabezado_tipo:enc,encabezado_texto:enc==='texto'?$('evTplEncTxt').value.trim()||null:null,encabezado_imagen_url:enc==='imagen'?$('evTplEncImg').value:null,cuerpo:$('evTplCuerpo').value.trim(),pie:$('evTplPie').value.trim()||null,estado:'borrador',actualizado:new Date().toISOString()};
+    if(row.cuerpo.length<20){msg('evTplMsg','Escribe el mensaje (mínimo 20 caracteres).','err');return null;}
+    let r;
+    if(id){r=await sb.from('saas_plantillas').update(row).eq('id',id).select('id').single();}
+    else{r=await sb.from('saas_plantillas').insert(Object.assign({tenant_id:datos.tenant_id,nombre:nombre},row)).select('id').single();}
+    if(r.error){msg('evTplMsg',/duplicate|unique/i.test(r.error.message)?'Ya tienes un mensaje con ese nombre. Usa otro.':'No se pudo guardar. Intenta de nuevo.','err');return null;}
+    $('evTplId').value=r.data.id; $('evTplNombre').disabled=true;
+    return r.data.id;
+  }
+  async function llamarTpl(id,soloRevisar){
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)return {ok:false,motivo:'sin_sesion'};
+    try{const r=await fetch(EV_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({plantilla_id:id,solo_revisar:soloRevisar})});return await r.json();}
+    catch(e){return {ok:false,motivo:'red'};}
+  }
+  async function tplAccion(aMeta){
+    const b1=$('evTplGuardar'),b2=$('evTplMeta'); b1.disabled=b2.disabled=true;
+    msg('evTplMsg',aMeta?'Revisando y mandando a Meta…':'Revisando tu mensaje…','info');
+    try{
+      const id=await guardarTpl(); if(!id)return;
+      const x=await llamarTpl(id,!aMeta);
+      pintarRev(x.revision);
+      if(x.ok&&x.solo_revision)msg('evTplMsg','Guardado y revisado.','ok');
+      else if(x.ok){msg('evTplMsg','Listo: tu mensaje está en revisión de Meta. Te mostramos aquí cuando lo aprueben.','ok');$('evTplForm').classList.add('ap-hide');}
+      else msg('evTplMsg',evMot(x),'err');
+      await cargarEnvios();
+    }finally{b1.disabled=b2.disabled=false;}
+  }
+  $('evNuevaTpl').onclick=()=>abrirTpl(null,false);
+  $('evTplCancelar').onclick=()=>$('evTplForm').classList.add('ap-hide');
+  $('evTplEnc').onchange=encTpl; $('evTplEncImg').onchange=prevTpl;
+  ['evTplCuerpo','evTplPie','evTplEncTxt'].forEach(i=>$(i).addEventListener('input',prevTpl));
+  $('evTplVar').onclick=()=>{const t=$('evTplCuerpo');if(t.value.includes('{{1}}'))return;const v=t.value,p=t.selectionStart;
+    if(!p||p>=v.trimEnd().length){t.value=/^hola\b/i.test(v)?v.replace(/^hola\b[,!]?\s*/i,'Hola {{1}}, '):'Hola {{1}}, '+v.charAt(0).toLowerCase()+v.slice(1);}else{t.value=v.slice(0,p)+'{{1}}'+v.slice(p);}
+    t.focus();prevTpl();};
+  $('evTplGuardar').onclick=()=>tplAccion(false);
+  $('evTplMeta').onclick=()=>tplAccion(true);
+
+  // --- Envíos ---
+  function llenarSelects(){
+    const s=$('evEnvTpl'), prev=s.value; s.innerHTML='';
+    const ok=((ev&&ev.plantillas)||[]).filter(p=>['APPROVED','PENDING'].includes(p.estado));
+    if(!ok.length){const o=document.createElement('option');o.value='';o.textContent='Primero crea un mensaje y mándalo a Meta';s.append(o);return;}
+    ok.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.nombre.replace(/_/g,' ')+(p.estado==='PENDING'?' (en revisión de Meta)':'');s.append(o);});
+    if(prev&&ok.some(p=>p.id===prev))s.value=prev;
+  }
+  function leerLista(){
+    const out=[],vistos=new Set();
+    $('evEnvLista').value.split(/\r?\n/).forEach(l=>{
+      const partes=l.split(/[,;\t]/).map(x=>x.trim()).filter(Boolean); if(!partes.length)return;
+      let tel=null,nom=[];
+      partes.forEach(x=>{const d=x.replace(/\D/g,'');if(!tel&&d.length>=10&&d.length<=13)tel=d;else if(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(x))nom.push(x);});
+      if(!tel)return; let t=tel; if(/^521\d{10}$/.test(t))t='52'+t.slice(3); else if(/^\d{10}$/.test(t))t='52'+t;
+      if(!/^52\d{10}$/.test(t)||vistos.has(t))return; vistos.add(t); out.push({t:t,n:nom.join(' ').slice(0,60)});
+    });
+    return out;
+  }
+  function costoEnvio(){
+    if(!ev)return;
+    const lista=$('evEnvA').value==='lista', n=lista?leerLista().length:Number(ev.contactos||0), tope=Math.max(1,Number(ev.tope||250));
+    if(lista)$('evEnvListaCuenta').textContent=n.toLocaleString('es-MX')+' números válidos';
+    const costo=Math.round(n*Number(ev.costo_msg||0.8));
+    $('evEnvCosto').textContent=n?('Este envío a '+n.toLocaleString('es-MX')+' contactos te costará aprox. '+pesos(costo)+' en Meta (se cobra a tu tarjeta, no a Incubadora). Sale en unos '+Math.ceil(n/tope)+' día(s) por tu tope de '+tope+' al día.'):'Todavía no hay contactos para este envío.';
+  }
+  function abrirEnvio(){
+    $('evEnvNombre').value=''; $('evEnvA').value='todos'; $('evEnvLista').value=''; $('evEnvPermiso').checked=false;
+    $('evEnvListaBox').classList.add('ap-hide'); msg('evEnvMsg',''); llenarSelects(); costoEnvio();
+    $('evEnvForm').classList.remove('ap-hide');
+  }
+  $('evNuevoEnv').onclick=abrirEnvio;
+  $('evEnvCancelar').onclick=()=>$('evEnvForm').classList.add('ap-hide');
+  $('evEnvA').onchange=()=>{$('evEnvListaBox').classList.toggle('ap-hide',$('evEnvA').value!=='lista');costoEnvio();};
+  $('evEnvLista').addEventListener('input',costoEnvio);
+  $('evEnvTpl').onchange=costoEnvio;
+  $('evEnvArchivo').addEventListener('change',()=>{const f=$('evEnvArchivo').files[0];if(!f)return;if(f.size>2e6){msg('evEnvMsg','El archivo pesa más de 2 MB.','err');return;}const rd=new FileReader();rd.onload=()=>{$('evEnvLista').value=String(rd.result||'');costoEnvio();};rd.readAsText(f);});
+  $('evEnvCrear').onclick=async()=>{
+    const tpl=$('evEnvTpl').value, nom=$('evEnvNombre').value.trim(), lista=$('evEnvA').value==='lista';
+    if(!tpl)return msg('evEnvMsg','Elige un mensaje (primero créalo y mándalo a Meta).','err');
+    if(nom.length<3)return msg('evEnvMsg','Ponle nombre al envío.','err');
+    const arr=lista?leerLista():null;
+    if(lista&&!arr.length)return msg('evEnvMsg','Pega o sube tu lista: nombre y teléfono de 10 dígitos por renglón.','err');
+    if(lista&&arr.length>5000)return msg('evEnvMsg','Máximo 5,000 contactos por envío.','err');
+    if(!$('evEnvPermiso').checked)return msg('evEnvMsg','Marca la casilla de permiso de tus contactos.','err');
+    $('evEnvCrear').disabled=true;
+    try{
+      const r=await sb.rpc('crm_envio_crear',{p_plantilla:tpl,p_nombre:nom,p_acepto:true,p_lista:arr});
+      const x=r.data||{};
+      if(r.error||!x.ok)return msg('evEnvMsg',r.error?'No se pudo crear. Intenta de nuevo.':evMot(x),'err');
+      $('evEnvForm').classList.add('ap-hide');
+      await cargarEnvios();
+      msg('evAviso','Envío creado para '+x.contactos+' contactos (aprox. '+pesos(x.costo_aprox)+' en Meta). Revísalo y tócale "Activar" cuando quieras que salga.','ok');
+    }finally{$('evEnvCrear').disabled=false;}
+  };
+  function pintarEnvios(){
+    const L=$('evEnvLista2'); L.innerHTML='';
+    const arr=(ev&&ev.envios)||[];
+    if(!arr.length){L.innerHTML='<div class="ap-empty">Todavía no haces envíos.</div>';return;}
+    arr.forEach(e=>{
+      const k=document.createElement('div'); k.className='ap-kpi'; k.style.marginBottom='10px';
+      const top=document.createElement('div'); top.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center';
+      const n=document.createElement('strong'); n.textContent=e.nombre;
+      const est={activo:['Enviando','ok'],pausado:['En pausa','warn'],terminado:['Terminado','']}[e.estado]||[e.estado,''];
+      top.append(n,pill(est[0],est[1]));
+      const tot=Number(e.total||0), hechos=tot-Number(e.pendientes||0), pct=tot?Math.round(100*hechos/tot):0;
+      const bar=document.createElement('div'); bar.className='ap-bar'; const bi=document.createElement('i'); bi.style.width=pct+'%'; bar.append(bi);
+      const st=document.createElement('span'); st.style.display='block';
+      st.textContent=hechos+' de '+tot+' procesados · '+e.entregados+' entregados · '+e.leidos+' leídos · '+e.respondieron+' respondieron · '+e.fallidos+' fallidos'+(e.omitidos?' · '+e.omitidos+' saltados':'');
+      const nota=document.createElement('small'); nota.textContent=e.nota?('Estado: '+e.nota):'';
+      k.append(top,bar,st,nota);
+      if(e.estado!=='terminado'){
+        const ac=document.createElement('div'); ac.className='ap-row'; ac.style.marginTop='8px';
+        const b=document.createElement('button'); b.type='button'; b.className='ap-b '+(e.estado==='activo'?'sec':'ok'); b.textContent=e.estado==='activo'?'Pausar':'Activar';
+        const m=document.createElement('div'); m.className='ap-msg';
+        b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('crm_envio_estado',{p_envio:e.id,p_activo:e.estado!=='activo'});const x=r.data||{};
+          if(r.error||!x.ok){b.disabled=false;m.className='ap-msg show err';m.textContent=r.error?'No se pudo. Intenta de nuevo.':evMot(x)+(x.reactivar_desde?'. Podrás reactivarlo desde el '+fecha(x.reactivar_desde):'');return;}
+          cargarEnvios();};
+        ac.append(b); k.append(ac,m);
+      }
+      L.append(k);
+    });
+  }
+
+  // ===== Pestañas =====
+  function tab(t){document.querySelectorAll('.ap-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.ap-pane').forEach(p=>p.classList.toggle('on',p.id==='t-'+t));if(t==='clientes')cargarLeads();if(t==='citas')cargarCitas();if(t==='fotos')cargarImagenes();if(t==='envios')cargarEnvios();}
+  document.querySelectorAll('.ap-tab').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+  async function recargar(){const r=await sb.rpc('crm_mi_panel');if(r.data&&r.data.ok)pintar(r.data);}
+
+  arrancar().catch(()=>{vista('vAcceso');modoAcceso(false);});
+})();
+</script>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <div>
+      <strong>Incubadora de Negocios, Empresas y Proyectos</strong>
+      <p>CRM con IA, automatización de WhatsApp, marketing digital y aplicaciones empresariales en León, Guanajuato.</p>
+      <p>Jorge Alberto Meza Gómez<br>Pintores de Echeveste 218, Col. Hacienda Echeveste, León, Gto., C.P. 37100<br>
+      <a href="tel:+524772732496">477 273 2496</a> &middot;
+      <a href="mailto:jorgemeza@incubadoradeempresas.com.mx">jorgemeza@incubadoradeempresas.com.mx</a></p>
+    </div>
+    <div>
+      <strong>Servicios</strong>
+      <ul>
+        <li><a href="crm-con-ia">CRM omnicanal con IA</a></li>
+        <li><a href="automatizacion-whatsapp-con-ia">Automatización de WhatsApp con IA</a></li>
+        <li><a href="marketing-digital-leon">Marketing digital y Meta Ads</a></li>
+        <li><a href="apps-empresariales">Aplicaciones empresariales</a></li>
+        <li><a href="capacitacion-ia-empresas">Capacitación en IA para empresas</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Sitio</strong>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="empresa">Empresa</a></li>
+        <li><a href="agente-whatsapp-ia">Agente de WhatsApp con IA</a></li>
+        <li><a href="testimonios">Testimonios</a></li>
+        <li><a href="contacto">Contacto</a></li>
+        <li><a href="privacidad">Aviso de privacidad</a></li>
+        <li><a href="terminos">T&eacute;rminos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie-legal">&copy; 2026 Incubadora de Negocios, Empresas y Proyectos &middot; Jorge Alberto Meza G&oacute;mez &middot; RFC MEGJ8903208M7 &middot; Domicilio fiscal: Pintores de Echeveste 218, Col. Hacienda Echeveste, Le&oacute;n, Gto., C.P. 37100 &middot; Todos los derechos reservados.</div>
+</footer>
+<a class="wa-flotante" href="https://wa.me/524772732496" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+<script src="js/app.js" defer></script>
+</body>
+</html>

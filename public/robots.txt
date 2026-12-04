@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Zonas privadas: no indexar
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /panel
+Disallow: /panel.html
+Disallow: /saas-panel.html
+
+Sitemap: https://incubadoradeempresas.com.mx/sitemap.xml
