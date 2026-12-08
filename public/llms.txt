@@ -16,8 +16,19 @@ Precios del agente de WhatsApp con IA (pesos mexicanos, CRM incluido; con factur
 - Empresarial: desde 6,500 al mes. Varias sucursales, varios vendedores o conexión con el sistema del cliente.
 - Manual para armarlo uno mismo: 950 pago único, con acompañamiento por WhatsApp.
 
+Agente de WhatsApp con IA en autoservicio (el cliente lo configura desde su panel, sin alta, CRM incluido):
+- Arranque: 490 al mes (150 contactos, 1 usuario).
+- Crecimiento: 990 al mes (500 contactos, 3 usuarios).
+- Pro: 1,990 al mes (1,200 contactos, 10 usuarios).
+
+Sistema para zapaterías y fábricas de calzado (mes a mes; anual = paga 10 meses y usa 12; con factura se agrega IVA):
+- Plan Sistema: 690 al mes por tienda. Inventario por modelo, color y talla en varias tiendas y almacenes, producción, traspasos, punto de venta con código de barras, crédito y apartados, corte de caja, reportes, etiquetas y facturación CFDI 4.0.
+- Plan Sistema + agente de WhatsApp con IA: 1,490 al mes con 1 tienda, 490 por tienda extra, alta de 3,500. El agente contesta con las existencias reales por talla y aparta pares en el inventario.
+- Migración sin costo desde Excel o Sizes and Colors.
+
 ## Servicios
 - [Agente de WhatsApp con IA: planes y precios](https://incubadoradeempresas.com.mx/agente-whatsapp-ia): planes Básico, Pro y Empresarial.
+- [Sistema para zapaterías](https://incubadoradeempresas.com.mx/sistema-para-zapaterias): inventario por talla, punto de venta, facturación y agente de WhatsApp con IA.
 - [Automatización de WhatsApp con IA](https://incubadoradeempresas.com.mx/automatizacion-whatsapp-con-ia): qué hace el agente, comparativa y preguntas frecuentes.
 - [CRM omnicanal con IA](https://incubadoradeempresas.com.mx/crm-con-ia): WhatsApp, Instagram, Messenger y correo en un solo lugar.
 - [Marketing digital y Meta Ads en León](https://incubadoradeempresas.com.mx/marketing-digital-leon): campañas medidas por costo por cliente.
