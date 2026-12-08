@@ -252,7 +252,7 @@ const ERR={sin_acceso:'Tu usuario no tiene acceso al módulo de calzado.',sin_pe
   falta_nombre:'Falta el nombre.',faltan_tallas:'Indica las tallas del modelo.',modelo_no_existe:'Ese modelo no existe.',falta_motivo:'Escribe el motivo.',
   ya_cancelada:'Esa venta ya estaba cancelada.',sin_corte_abierto:'No hay caja abierta.',falta_contado:'Escribe el efectivo que contaste.',
   sin_pago:'Captura el pago.',venta_sin_saldo:'Esa venta no tiene saldo pendiente.',canal_invalido:'Canal inválido.',
-  facturapi_no_configurado:'La facturación todavía no está activada por Incubadora.',sin_sesion:'Tu sesión venció. Vuelve a entrar.'};
+  facturapi_no_configurado:'La facturación todavía no está activada por Incubadora.',sin_sesion:'Tu sesión venció. Vuelve a entrar.',solo_lectura:'Estás en la cuenta de prueba: puedes ver todo, pero no se guardan cambios. Para usarlo en tu negocio, escríbenos por WhatsApp.'};
 function emsg(e){
   let m=(e&&(e.message||e.error||e.msg))||String(e||'Error');
   if(/Failed to fetch|NetworkError/i.test(m))return 'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
@@ -291,7 +291,10 @@ async function cargar(){
   if(fijo)S.alm=S.yo.almacen_id;
   else if(!S.alm||!almById(S.alm)){const g=LS.get('alm');S.alm=(almById(g)&&g)||(S.alms.find(a=>a.vende)||S.alms[0]||{}).id||null}
   $('#hneg').textContent=S.neg||'Calzado';
-  $('#hyo').textContent=(S.yo.nombre||'')+' · '+ROL[S.yo.rol];
+  let bn=document.getElementById('czdemo');
+  if(S.yo&&S.yo.solo_lectura){if(!bn){bn=document.createElement('div');bn.id='czdemo';bn.style.cssText='background:#fff4e5;color:#7a3e00;border-bottom:1px solid #ffd9a8;padding:10px 16px;font-size:14px;font-weight:600;text-align:center';bn.innerHTML='👀 Cuenta de prueba en modo consulta: puedes ver todo, los cambios no se guardan. <a href="https://wa.me/524772732496?text=Hola%2C%20vi%20la%20cuenta%20de%20prueba%20del%20sistema%20para%20zapater%C3%ADas" target="_blank" rel="noopener" style="color:#c2410c">Quiero el mío</a>';const h=document.querySelector('header.top');h.parentNode.insertBefore(bn,h.nextSibling);}}
+  else if(bn)bn.remove();
+  $('#hyo').textContent=(S.yo.nombre||'')+' · '+(S.yo.solo_lectura?'Solo consulta':ROL[S.yo.rol]);
   const sel=$('#halm');sel.innerHTML=S.alms.map(a=>`<option value="${a.id}">${esc(a.nombre)}</option>`).join('');
   sel.value=S.alm||'';sel.disabled=!!fijo;sel.classList.toggle('hid',!S.alms.length);
 }
