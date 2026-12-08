@@ -257,6 +257,7 @@ function emsg(e){
   let m=(e&&(e.message||e.error||e.msg))||String(e||'Error');
   if(/Failed to fetch|NetworkError/i.test(m))return 'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
   const k=m.split(':')[0].trim();
+  if(k==='solo_lectura'&&typeof S!=='undefined'&&S.yo&&S.yo.suspendido)return 'Tu suscripción tiene un pago pendiente. Puedes ver tu información, pero no vender ni facturar hasta que se registre el pago.';
   if(ERR[k])return ERR[k];
   if(m.includes(':'))return m.slice(m.indexOf(':')+1).trim().replace(/^./,c=>c.toUpperCase());
   return m.replace(/_/g,' ');
@@ -292,9 +293,14 @@ async function cargar(){
   else if(!S.alm||!almById(S.alm)){const g=LS.get('alm');S.alm=(almById(g)&&g)||(S.alms.find(a=>a.vende)||S.alms[0]||{}).id||null}
   $('#hneg').textContent=S.neg||'Calzado';
   let bn=document.getElementById('czdemo');
-  if(S.yo&&S.yo.solo_lectura){if(!bn){bn=document.createElement('div');bn.id='czdemo';bn.style.cssText='background:#fff4e5;color:#7a3e00;border-bottom:1px solid #ffd9a8;padding:10px 16px;font-size:14px;font-weight:600;text-align:center';bn.innerHTML='👀 Cuenta de prueba en modo consulta: puedes ver todo, los cambios no se guardan. <a href="https://wa.me/524772732496?text=Hola%2C%20vi%20la%20cuenta%20de%20prueba%20del%20sistema%20para%20zapater%C3%ADas" target="_blank" rel="noopener" style="color:#c2410c">Quiero el mío</a>';const h=document.querySelector('header.top');h.parentNode.insertBefore(bn,h.nextSibling);}}
+  if(S.yo&&S.yo.solo_lectura){
+    const susp=!!S.yo.suspendido;
+    if(!bn){bn=document.createElement('div');bn.id='czdemo';const h=document.querySelector('header.top');h.parentNode.insertBefore(bn,h.nextSibling);}
+    bn.style.cssText=susp?'background:#fee2e2;color:#7f1d1d;border-bottom:1px solid #fca5a5;padding:10px 16px;font-size:14px;font-weight:600;text-align:center':'background:#fff4e5;color:#7a3e00;border-bottom:1px solid #ffd9a8;padding:10px 16px;font-size:14px;font-weight:600;text-align:center';
+    bn.innerHTML=susp?'⚠️ Tu suscripción tiene un pago pendiente: puedes consultar todo, pero no vender ni facturar hasta que se registre el pago. <a href="https://wa.me/524772732496?text=Hola%2C%20quiero%20regularizar%20el%20pago%20de%20mi%20sistema%20para%20zapater%C3%ADas" target="_blank" rel="noopener" style="color:#b91c1c">Escríbenos</a>':'👀 Cuenta de prueba en modo consulta: puedes ver todo, los cambios no se guardan. <a href="https://wa.me/524772732496?text=Hola%2C%20vi%20la%20cuenta%20de%20prueba%20del%20sistema%20para%20zapater%C3%ADas" target="_blank" rel="noopener" style="color:#c2410c">Quiero el mío</a>';
+  }
   else if(bn)bn.remove();
-  $('#hyo').textContent=(S.yo.nombre||'')+' · '+(S.yo.solo_lectura?'Solo consulta':ROL[S.yo.rol]);
+  $('#hyo').textContent=(S.yo.nombre||'')+' · '+(S.yo.solo_lectura&&!S.yo.suspendido?'Solo consulta':ROL[S.yo.rol]);
   const sel=$('#halm');sel.innerHTML=S.alms.map(a=>`<option value="${a.id}">${esc(a.nombre)}</option>`).join('');
   sel.value=S.alm||'';sel.disabled=!!fijo;sel.classList.toggle('hid',!S.alms.length);
 }
