@@ -29,6 +29,7 @@ Sistema para zapaterías y fábricas de calzado (mes a mes; anual = paga 10 mese
 ## Servicios
 - [Agente de WhatsApp con IA: planes y precios](https://incubadoradeempresas.com.mx/agente-whatsapp-ia): planes Básico, Pro y Empresarial.
 - [Sistema para zapaterías](https://incubadoradeempresas.com.mx/sistema-para-zapaterias): inventario por talla, punto de venta, facturación y agente de WhatsApp con IA.
+- [Sistema para tiendas de ropa, boutiques y accesorios](https://incubadoradeempresas.com.mx/sistema-para-tiendas-de-ropa): el mismo sistema con tallas CH, M, G, XG o número y artículos sin talla; cuenta piezas o pares según el giro. Desde $690 al mes por tienda.
 - [Automatización de WhatsApp con IA](https://incubadoradeempresas.com.mx/automatizacion-whatsapp-con-ia): qué hace el agente, comparativa y preguntas frecuentes.
 - [CRM omnicanal con IA](https://incubadoradeempresas.com.mx/crm-con-ia): WhatsApp, Instagram, Messenger y correo en un solo lugar.
 - [Marketing digital y Meta Ads en León](https://incubadoradeempresas.com.mx/marketing-digital-leon): campañas medidas por costo por cliente.
