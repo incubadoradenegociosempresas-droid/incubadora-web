@@ -235,7 +235,11 @@ const tz='America/Mexico_City';
 const hoy=()=>new Date().toLocaleDateString('en-CA',{timeZone:tz});
 const fdt=d=>d?new Date(d).toLocaleString('es-MX',{timeZone:tz,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const fd=d=>d?new Date(d).toLocaleDateString('es-MX',{timeZone:tz,day:'2-digit',month:'short',year:'numeric'}):'';
-const tl=t=>{const n=Number(t);return Number.isInteger(n)?String(n):n.toFixed(1)};
+const TL={90:'Única',91:'XXCH',92:'XCH',93:'CH',94:'M',95:'G',96:'XG',97:'2XG',98:'3XG',99:'4XG'};
+const tl=t=>{const n=Number(t);if(TL[n])return TL[n];return Number.isInteger(n)?String(n):n.toFixed(1)};
+const esCalz=()=>((S.cfg&&S.cfg.giro)||'calzado')==='calzado';
+const U=n=>esCalz()?(n===1?'par':'pares'):(n===1?'pieza':'piezas');const UC=()=>esCalz()?'Pares':'Piezas';
+const TNUM=x=>{x=String(x??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^TALLA\s*/,'');const A={'':90,U:90,UNICA:90,UNITALLA:90,UNI:90,TU:90,OS:90,'SIN TALLA':90,'N/A':90,NA:90,'-':90,XXS:91,XXCH:91,'2XCH':91,XS:92,XCH:92,S:93,CH:93,CHICA:93,CHICO:93,P:93,M:94,MED:94,MEDIANA:94,MEDIANO:94,L:95,G:95,GRANDE:95,XL:96,XG:96,EG:96,XXL:97,'2XL':97,XXG:97,'2XG':97,EEG:97,XXXL:98,'3XL':98,'3XG':98,XXXG:98,XXXXL:99,'4XL':99,'4XG':99};if(x in A)return A[x];x=x.replace(',','.');return /^\d+(\.\d+)?$/.test(x)?Number(x):NaN};
 const debounce=(f,ms=250)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 const ROL={dueno:'Dueño',encargado:'Encargado',fabrica:'Fábrica',vendedor:'Vendedor',cajero:'Cajero'};
 const TIPO_ALM={fabrica:'Fábrica',mayoreo:'Mayoreo',menudeo:'Menudeo',tienda:'Tienda',bodega:'Bodega'};
@@ -248,7 +252,7 @@ const USOS=[['G01','Adquisición de mercancías'],['G03','Gastos en general'],['
 let toastT;
 function toast(m,err){const t=$('#toast');t.textContent=m;t.className=err?'on err':'on';clearTimeout(toastT);toastT=setTimeout(()=>t.className='',err?4200:2600)}
 const ERR={sin_acceso:'Tu usuario no tiene acceso al módulo de calzado.',sin_permiso:'Tu rol no permite hacer esto.',venta_vacia:'Agrega al menos un par.',
-  falta_almacen:'Elige la tienda o almacén.',sin_pares:'Captura al menos un par.',mismo_almacen:'El origen y el destino no pueden ser iguales.',
+  falta_almacen:'Elige la tienda o almacén.',sin_pares:'Captura al menos una pieza.',mismo_almacen:'El origen y el destino no pueden ser iguales.',
   falta_nombre:'Falta el nombre.',faltan_tallas:'Indica las tallas del modelo.',modelo_no_existe:'Ese modelo no existe.',falta_motivo:'Escribe el motivo.',
   ya_cancelada:'Esa venta ya estaba cancelada.',sin_corte_abierto:'No hay caja abierta.',falta_contado:'Escribe el efectivo que contaste.',
   sin_pago:'Captura el pago.',venta_sin_saldo:'Esa venta no tiene saldo pendiente.',canal_invalido:'Canal inválido.',
@@ -385,22 +389,22 @@ function pintaProds(){
   const ms=S.mods.filter(m=>(!S.linea||m.linea===S.linea)&&(!q||norm(`${m.nombre} ${m.color} ${m.clave||''} ${m.codigo}`).includes(q)));
   el.innerHTML=ms.length?ms.map(m=>{const n=stkAlm(m,S.alm);const p=S.canal==='mayoreo'?m.precio_mayoreo:m.precio_publico;
     return `<button class="prod ${n?'':'sin'}" data-pm="${m.id}"><b>${esc(m.nombre)}</b><span class="mu sm">${esc(m.color)}${m.clave?' · '+esc(m.clave):''}</span>
-      <span class="row"><span class="pr">${money(p)}</span><span class="sp"></span><span class="chip ${n?'':'er'}">${n} pares</span></span></button>`}).join('')
+      <span class="row"><span class="pr">${money(p)}</span><span class="sp"></span><span class="chip ${n?'':'er'}">${n} ${U(n)}</span></span></button>`}).join('')
     :'<p class="empty">No hay modelos con esa búsqueda.</p>';
 }
 function elegirTalla(m){
   const p=S.canal==='mayoreo'?m.precio_mayoreo:m.precio_publico;
   const otros=S.alms.filter(a=>a.id!==S.alm);
   modal(`${m.nombre} · ${m.color}`,`
-    <p class="mu" style="margin-top:0">${money(p)} por par · ${esc(almById(S.alm).nombre)}</p>
-    <div class="tallas">${m.tallas.map(t=>{const n=stk(m,S.alm,t);return `<button class="tbtn" data-tt="${t}" ${n?'':'disabled'}><b>${tl(t)}</b><small>${n} pares</small></button>`}).join('')}</div>
+    <p class="mu" style="margin-top:0">${money(p)} por ${U(1)} · ${esc(almById(S.alm).nombre)}</p>
+    <div class="tallas">${m.tallas.map(t=>{const n=stk(m,S.alm,t);return `<button class="tbtn" data-tt="${t}" ${n?'':'disabled'}><b>${tl(t)}</b><small>${n} ${U(n)}</small></button>`}).join('')}</div>
     ${otros.length?`<details style="margin-top:14px"><summary class="mu" style="cursor:pointer">Ver existencias en otros almacenes</summary>${corrida(m,otros)}</details>`:''}`);
   $$('[data-tt]',dlg).forEach(b=>b.onclick=()=>{agregar(m,Number(b.dataset.tt),1);cerrar()});
 }
 function agregar(m,t,n){
   const disp=stk(m,S.alm,t);const ya=S.cart.find(x=>x.id===m.id&&x.t===t);
   const tot=(ya?ya.n:0)+n;
-  if(tot>disp){toast(`Solo hay ${disp} par(es) de talla ${tl(t)} aquí`,1);return}
+  if(tot>disp){toast(`Solo hay ${disp} ${U(disp)} de talla ${tl(t)} aquí`,1);return}
   if(ya)ya.n=tot;else S.cart.push({id:m.id,t,n,precio:null});
   pintaCart();toast(`${m.nombre} ${m.color} talla ${tl(t)} agregado`);
 }
@@ -420,18 +424,18 @@ function pintaCart(){
         ${esJefe()?` <button class="lnk sm" data-cp="${i}">Cambiar precio</button>`:''}</div>
         <div style="text-align:right"><b class="num">${money(p*x.n)}</b><br><span class="qty"><button data-cm="${i}" aria-label="Menos">−</button><span>${x.n}</span><button data-cmas="${i}" aria-label="Más">+</button></span></div></div>`}).join('')
       :'<p class="empty">Escanea o toca un modelo para agregarlo.</p>'}
-    ${S.canal==='menudeo'&&pares>=min?`<p class="note sm">Son ${pares} pares: puedes cobrar a precio de mayoreo.</p>`:''}
-    ${S.canal==='mayoreo'&&pares&&pares<min?`<p class="note sm">Mayoreo normalmente es desde ${min} pares.</p>`:''}
+    ${S.canal==='menudeo'&&pares>=min?`<p class="note sm">Son ${pares} ${U(pares)}: puedes cobrar a precio de mayoreo.</p>`:''}
+    ${S.canal==='mayoreo'&&pares&&pares<min?`<p class="note sm">Mayoreo normalmente es desde ${min} ${U(min)}.</p>`:''}
     <div class="row" style="margin-top:10px"><span class="mu">Subtotal</span><span class="sp"></span><span class="num">${money2(sub)}</span></div>
     <div class="row"><span class="mu">Descuento</span><span class="sp"></span><input id="cdesc" type="number" min="0" step="1" inputmode="decimal" value="${S.desc||''}" placeholder="0" style="width:110px;text-align:right;min-height:38px"></div>
-    <div class="row" style="margin:8px 0 12px"><b>Total</b><span class="mu sm">${pares} par${pares===1?'':'es'}</span><span class="sp"></span><span class="tot">${money2(total)}</span></div>
+    <div class="row" style="margin:8px 0 12px"><b>Total</b><span class="mu sm">${pares} ${U(pares)}</span><span class="sp"></span><span class="tot">${money2(total)}</span></div>
     <button class="btn big" id="ccobrar" ${S.cart.length?'':'disabled'}>Cobrar</button>
     <div class="row" style="margin-top:8px"><button class="btn g s" id="capartar" ${S.cart.length?'':'disabled'}>Apartar</button><span class="sp"></span>
       <button class="btn g s" id="ccredito" ${S.cart.length?'':'disabled'}>Vender a crédito</button></div>`;
   pintaFcart();
 }
 function pintaFcart(){const f=$('#fcart');const on=S.tab==='caja'&&S.cart.length>0;const {pares,total}=totales();
-  f.classList.toggle('on',on);$('#view').classList.toggle('concart',on);if(on)f.innerHTML=`Ver venta · ${pares} par${pares===1?'':'es'} · ${money2(total)}`}
+  f.classList.toggle('on',on);$('#view').classList.toggle('concart',on);if(on)f.innerHTML=`Ver venta · ${pares} ${U(pares)} · ${money2(total)}`}
 function buscarCliente(cb,{crear=true}={}){
   modal('Cliente',`<input id="bcq" type="search" placeholder="Nombre, teléfono o RFC" autocomplete="off"><div id="bcl" style="margin-top:10px"></div>`,
     crear?'<button class="btn g" id="bcnuevo">Cliente nuevo</button>':'');
@@ -529,7 +533,7 @@ VISTAS.inv=async v=>{
     <button class="btn g" id="itras">Traspaso</button>
     ${esJefe()?'<button class="btn g" id="iajus">Conteo físico</button><button class="btn g" id="ietiq">Etiquetas</button><button class="btn g" id="iexp">Exportar</button>':''}</div>
   <div class="kpis">
-    <div class="kpi"><span>Pares en total</span><b>${fnum(tot)}</b></div>
+    <div class="kpi"><span>${UC()} en total</span><b>${fnum(tot)}</b></div>
     ${S.alms.map(a=>`<div class="kpi"><span>${esc(a.nombre)}</span><b>${fnum(S.mods.reduce((s,m)=>s+stkAlm(m,a.id),0))}</b></div>`).join('')}
     <div class="kpi er"><span>Tallas agotadas (sumando tiendas)</span><b>${agot}</b></div>
     <div class="kpi ac"><span>Tallas con 2 o menos</span><b>${bajo}</b></div>
@@ -539,7 +543,7 @@ VISTAS.inv=async v=>{
     <select id="ialm" style="flex:1 1 160px"><option value="">Todos los almacenes</option>${optAlm(S.filAlm)}</select>
     <select id="ifil" style="flex:1 1 160px"><option value="">Todos</option><option value="agot">Con tallas agotadas</option><option value="bajo">Con tallas por acabarse</option></select>
   </div>
-  <p class="mu sm" style="margin-top:-4px">Rojo: sin pares. Naranja: quedan 2 o menos.</p>
+  <p class="mu sm" style="margin-top:-4px">Rojo: sin existencias. Naranja: quedan 2 o menos.</p>
   <div id="ilist"></div>`;
   const pinta=()=>{const q=norm($('#iq').value);S.q=$('#iq').value;S.filAlm=$('#ialm').value;const fil=$('#ifil').value;
     const alms=S.filAlm?[almById(S.filAlm)]:S.alms;
@@ -566,22 +570,22 @@ function dlgMov(tipo,modId){
       <label class="f">A<select id="md">${optAlm(S.alms.find(a=>a.id!==orig&&a.tipo!=='fabrica')?.id,a=>a.id!==orig)}</select></label></div>
       <p class="mu sm" style="margin:0">Ejemplo: de Fábrica a Mayoreo, o una devolución de Mayoreo a la Tienda.</p>`
      :`<label class="f">${tipo==='produccion'?'Entra a':'Almacén'}<select id="mo" ${fijo&&tipo==='produccion'?'disabled':''}>${optAlm(orig)}</select></label>`}
-    ${tipo==='ajuste'?'<p class="note sm" style="margin:0">Escribe los pares que contaste en cada talla. Lo que cambie queda en Movimientos con el motivo.</p>':''}
-    <div><b>${tipo==='ajuste'?'Pares contados':'Pares por talla'}</b><div id="mt" style="margin-top:6px"></div></div>
+    ${tipo==='ajuste'?'<p class="note sm" style="margin:0">Escribe lo que contaste en cada talla. Lo que cambie queda en Movimientos con el motivo.</p>':''}
+    <div><b>${tipo==='ajuste'?UC()+' contados':UC()+' por talla'}</b><div id="mt" style="margin-top:6px"></div></div>
     <label class="f">${tipo==='produccion'?'Nota (lote, orden…)':'Motivo'}<input id="mmot" maxlength="200" placeholder="${tipo==='traspaso'?'Ej. Surtido semanal, devolución de cliente':tipo==='ajuste'?'Ej. Conteo de fin de mes':'Ej. Lote 48'}"></label>
     <p class="mu" id="mtot"></p></div>`,
     `<button class="btn g" data-close>Cancelar</button><button class="btn" id="mok">${tipo==='produccion'?'Registrar':tipo==='traspaso'?'Hacer traspaso':'Guardar conteo'}</button>`);
   const pinta=()=>{const m=modById($('#mm').value);S.sel=m.id;const o=$('#mo').value;
     if(tipo==='traspaso'){const d=$('#md'),cur=d.value;d.innerHTML=optAlm(cur!==o?cur:null,a=>a.id!==o)}
     $('#mt').innerHTML=tallasInput(m,o,{absoluto:tipo==='ajuste'});tot()};
-  const tot=()=>{const o=leerTallas(dlg,{absoluto:tipo==='ajuste'});$('#mtot').textContent=tipo==='ajuste'?'':`${sumaO(o)} pares`};
+  const tot=()=>{const o=leerTallas(dlg,{absoluto:tipo==='ajuste'});$('#mtot').textContent=tipo==='ajuste'?'':`${sumaO(o)} ${U(sumaO(o))}`};
   $('#mm').onchange=pinta;$('#mo').onchange=pinta;$('#mt').oninput=tot;pinta();
   $('#mok').onclick=e=>busy(e.currentTarget,async()=>{
     const m=$('#mm').value,o=$('#mo').value,t=leerTallas(dlg,{absoluto:tipo==='ajuste'}),mot=$('#mmot').value;
     if(!Object.keys(t).length){toast('Captura al menos un par',1);return}
     let n;
-    if(tipo==='produccion'){n=await rpc('cz_produccion',{p_modelo:m,p_almacen:o,p_tallas:t,p_nota:mot});toast(`Entraron ${n} pares`)}
-    else if(tipo==='traspaso'){n=await rpc('cz_traspaso',{p_modelo:m,p_origen:o,p_destino:$('#md').value,p_tallas:t,p_motivo:mot});toast(`${n} pares traspasados`)}
+    if(tipo==='produccion'){n=await rpc('cz_produccion',{p_modelo:m,p_almacen:o,p_tallas:t,p_nota:mot});toast(`Entraron ${n} ${U(n)}`)}
+    else if(tipo==='traspaso'){n=await rpc('cz_traspaso',{p_modelo:m,p_origen:o,p_destino:$('#md').value,p_tallas:t,p_motivo:mot});toast(`${n} ${U(n)} traspasados`)}
     else{n=await rpc('cz_ajuste',{p_modelo:m,p_almacen:o,p_tallas:t,p_motivo:mot});toast(n?`${n} talla(s) ajustada(s)`:'No hubo diferencias')}
     cerrar();await cargar();ir(S.tab);
   });
@@ -621,45 +625,52 @@ VISTAS.catalogo=async v=>{
   v.innerHTML=`<div class="ttl"><h2>Modelos</h2><span class="mu">${S.mods.length} modelos activos</span><span class="sp"></span>
     <button class="btn g" id="cimp">Importar Excel</button><button class="btn" id="cnuevo">+ Modelo</button></div>
     <input id="cq" type="search" placeholder="Buscar" style="margin-bottom:12px">
-    <div class="card scroll"><table class="tbl cards"><thead><tr><th>Código</th><th>Modelo</th><th>Color</th><th>Línea</th><th>Tallas</th><th class="r">Mayoreo</th><th class="r">Público</th><th class="r">Costo</th><th class="r">Pares</th></tr></thead><tbody id="ctb"></tbody></table></div>`;
+    <div class="card scroll"><table class="tbl cards"><thead><tr><th>Código</th><th>Modelo</th><th>Color</th><th>Línea</th><th>Tallas</th><th class="r">Mayoreo</th><th class="r">Público</th><th class="r">Costo</th><th class="r">${UC()}</th></tr></thead><tbody id="ctb"></tbody></table></div>`;
   const pinta=()=>{const q=norm($('#cq').value);
     $('#ctb').innerHTML=S.mods.filter(m=>!q||norm(`${m.nombre} ${m.color} ${m.clave||''} ${m.linea||''}`).includes(q)).map(m=>`<tr class="click" data-em="${m.id}">
       <td data-l="Código" class="mu">${String(m.codigo).padStart(5,'0')}${m.clave?'<br>'+esc(m.clave):''}</td><td><b>${esc(m.nombre)}</b></td><td>${esc(m.color)}</td><td data-l="Línea">${esc(m.linea||'')}</td>
-      <td data-l="Tallas">${tl(m.tallas[0])}–${tl(m.tallas[m.tallas.length-1])}</td><td class="r" data-l="Mayoreo">${money(m.precio_mayoreo)}</td><td class="r" data-l="Público">${money(m.precio_publico)}</td>
-      <td class="r" data-l="Costo">${money(m.costo)}</td><td class="r" data-l="Pares">${fnum(stkTot(m))}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Sin modelos.</td></tr>'};
+      <td data-l="Tallas">${m.tallas.length>1?tl(m.tallas[0])+'–'+tl(m.tallas[m.tallas.length-1]):tl(m.tallas[0])}</td><td class="r" data-l="Mayoreo">${money(m.precio_mayoreo)}</td><td class="r" data-l="Público">${money(m.precio_publico)}</td>
+      <td class="r" data-l="Costo">${money(m.costo)}</td><td class="r" data-l="${UC()}">${fnum(stkTot(m))}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Sin modelos.</td></tr>'};
   $('#cq').oninput=debounce(pinta,150);pinta();
   $('#cnuevo').onclick=()=>editarModelo(null);$('#cimp').onclick=dlgImportar;
 };
 function editarModelo(m){
-  const t=m?m.tallas:[];
+  const t=m?m.tallas:[];const numT=t.map(Number).filter(x=>x<90);
+  const tipoT=t.length?(t.map(Number).every(x=>x===90)?'unica':t.map(Number).some(x=>x>90)?'letra':'num'):(esCalz()?'num':'letra');
   modal(m?`Editar ${m.nombre}`:'Nuevo modelo',`<div class="stack">
     <div class="grid2"><label class="f">Modelo<input id="en" value="${esc(m?.nombre||'')}" placeholder="Ej. Botín Sofía"></label><label class="f">Color<input id="ec" value="${esc(m?.color||'')}" placeholder="Ej. Negro"></label></div>
     <div class="grid2"><label class="f">Clave interna<input id="ek" value="${esc(m?.clave||'')}"></label><label class="f">Línea<input id="el" value="${esc(m?.linea||'')}" placeholder="Dama, Caballero, Niño…" list="lineas"></label>
       <label class="f">Material<input id="emat" value="${esc(m?.material||'')}" placeholder="Piel, sintético…"></label></div>
     <datalist id="lineas">${[...new Set(S.mods.map(x=>x.linea).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist>
-    <div class="grid2"><label class="f">Talla desde<input id="et1" type="number" step="0.5" value="${t.length?t[0]:22}"></label><label class="f">Talla hasta<input id="et2" type="number" step="0.5" value="${t.length?t[t.length-1]:27}"></label>
-      <label class="f">Medios números<select id="emed"><option value="0">No</option><option value="1"${t.some(x=>x%1)?' selected':''}>Sí</option></select></label></div>
+    <label class="f">Tipo de tallas<select id="etip"><option value="num">Números (calzado, pantalón, niño)</option><option value="letra"${tipoT==='letra'?' selected':''}>Letras (CH, M, G, XG…)</option><option value="unica"${tipoT==='unica'?' selected':''}>Sin talla / Única (bolsas, accesorios)</option></select></label>
+    <div class="grid2" id="etnum"><label class="f">Talla desde<input id="et1" type="number" step="0.5" value="${numT.length?numT[0]:(esCalz()?22:28)}"></label><label class="f">Talla hasta<input id="et2" type="number" step="0.5" value="${numT.length?numT[numT.length-1]:(esCalz()?27:38)}"></label>
+      <label class="f">Medios números<select id="emed"><option value="0">No</option><option value="1"${numT.some(x=>x%1)?' selected':''}>Sí</option><option value="2"${!esCalz()&&!numT.length?' selected':''}>Solo pares (28, 30, 32…)</option></select></label></div>
+    <div class="f" id="etlet"><span>Tallas</span><div class="row" style="flex-wrap:wrap;gap:6px">${[91,92,93,94,95,96,97,98,99].map(c=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-tl="${c}" ${(t.length?t.map(Number).includes(c):[93,94,95,96].includes(c))?'checked':''}> ${TL[c]}</label>`).join('')}</div></div>
     <div class="grid2"><label class="f">Precio mayoreo<input id="epm" type="number" min="0" step="0.01" value="${m?.precio_mayoreo??''}"></label>
       <label class="f">Precio público<input id="epp" type="number" min="0" step="0.01" value="${m?.precio_publico??''}"></label>
       <label class="f">Costo<span class="h">Solo lo ve el dueño</span><input id="ecos" type="number" min="0" step="0.01" value="${m?.costo??''}"></label></div>
     <label class="f">Foto (liga a la imagen)<span class="h">El agente de WhatsApp puede mandarla al cliente</span><input id="efoto" type="url" value="${esc(m?.foto_url||'')}" placeholder="https://…"></label>
     <label class="f">Descripción para el agente<textarea id="edesc" maxlength="500" placeholder="Horma, suela, para qué ocasión…">${esc(m?.descripcion||'')}</textarea></label>
   </div>`,`${m?'<button class="btn r" id="ebaja">Dar de baja</button><span class="sp"></span>':''}<button class="btn g" data-close>Cancelar</button><button class="btn" id="eok">Guardar</button>`);
+  const vt=()=>{const v=$('#etip').value;$('#etnum').classList.toggle('hid',v!=='num');$('#etlet').classList.toggle('hid',v!=='letra')};$('#etip').onchange=vt;vt();
   $('#eok').onclick=e=>busy(e.currentTarget,async()=>{
-    const a=+$('#et1').value,b=+$('#et2').value,paso=$('#emed').value==='1'?0.5:1;
-    if(!(a>0)||!(b>=a)||(b-a)/paso>40){toast('Revisa el rango de tallas',1);return}
-    const tallas=[];for(let x=a;x<=b+1e-9;x+=paso)tallas.push(Math.round(x*10)/10);
+    const tip=$('#etip').value;let tallas=[];
+    if(tip==='unica')tallas=[90];
+    else if(tip==='letra'){tallas=$$('#etlet input:checked').map(i=>+i.dataset.tl);if(!tallas.length){toast('Elige al menos una talla',1);return}}
+    else{const a=+$('#et1').value,b=+$('#et2').value,paso=$('#emed').value==='1'?0.5:$('#emed').value==='2'?2:1;
+      if(!(a>0)||!(b>=a)||b>=90||(b-a)/paso>40){toast('Revisa el rango de tallas',1);return}
+      for(let x=a;x<=b+1e-9;x+=paso)tallas.push(Math.round(x*10)/10);}
     await rpc('cz_modelo_guardar',{p:{id:m?.id||null,nombre:$('#en').value,color:$('#ec').value,clave:$('#ek').value,linea:$('#el').value,material:$('#emat').value,tallas,
       precio_mayoreo:+$('#epm').value||0,precio_publico:+$('#epp').value||0,costo:$('#ecos').value===''?null:+$('#ecos').value,foto_url:$('#efoto').value,descripcion:$('#edesc').value}});
     cerrar();toast('Modelo guardado');await cargar();ir(S.tab);
   });
-  if(m)$('#ebaja').onclick=e=>busy(e.currentTarget,async()=>{if(!confirm(`¿Dar de baja ${m.nombre} ${m.color}? Debe tener cero pares.`))return;
+  if(m)$('#ebaja').onclick=e=>busy(e.currentTarget,async()=>{if(!confirm(`¿Dar de baja ${m.nombre} ${m.color}? Debe tener cero existencias.`))return;
     await rpc('cz_modelo_baja',{p_id:m.id});cerrar();toast('Modelo dado de baja');await cargar();ir(S.tab)});
 }
 function dlgImportar(){
   modal('Importar inventario desde Excel',`<div class="stack">
     <p style="margin:0">Exporta tu inventario actual (por ejemplo, de Sizes and Colors) a Excel o CSV. Necesita estas columnas, una fila por modelo, color, almacén y talla:</p>
-    <p class="note sm" style="margin:0"><b>modelo, color, almacen, talla, pares</b><br>Opcionales: clave, linea, precio_mayoreo, precio_publico, costo</p>
+    <p class="note sm" style="margin:0"><b>modelo, color, almacen, talla, pares (o piezas)</b><br>Talla con número (26.5) o letra (CH, M, G, XG); vacía = Única. Opcionales: clave, linea, precio_mayoreo, precio_publico, costo</p>
     <p class="mu sm" style="margin:0">Los modelos y almacenes que no existan se crean solos.</p>
     <button class="lnk" id="iplant" style="justify-self:start">Descargar plantilla de ejemplo</button>
     <input type="file" id="ifile" accept=".xlsx,.xls,.csv">
@@ -677,9 +688,9 @@ function dlgImportar(){
     const wb=XLSX.read(await f.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];
     const raw=XLSX.utils.sheet_to_json(ws,{defval:''});
     const key=k=>norm(k).replace(/[^a-z_]/g,'').replace(/^precio(may|mayo|mayoreo)$/,'precio_mayoreo').replace(/^precio(pub|publico|menudeo)$/,'precio_publico');
-    const alias={almacn:'almacen',bodega:'almacen',tienda:'almacen',sucursal:'almacen',cantidad:'pares',existencia:'pares',existencias:'pares',numero:'talla',num:'talla',linea:'linea',mayoreo:'precio_mayoreo',publico:'precio_publico'};
-    filas=raw.map(r=>{const o={};for(const[k,v]of Object.entries(r)){let kk=key(k);kk=alias[kk]||kk;o[kk]=String(v).trim()}return o}).filter(r=>r.modelo&&r.talla!=='');
-    const malas=filas.filter(r=>!r.almacen||isNaN(parseFloat(String(r.talla).replace(',','.')))).length;
+    const alias={almacn:'almacen',bodega:'almacen',tienda:'almacen',sucursal:'almacen',cantidad:'pares',piezas:'pares',pieza:'pares',existencia:'pares',existencias:'pares',numero:'talla',num:'talla',linea:'linea',mayoreo:'precio_mayoreo',publico:'precio_publico'};
+    filas=raw.map(r=>{const o={};for(const[k,v]of Object.entries(r)){let kk=key(k);kk=alias[kk]||kk;o[kk]=String(v).trim()}return o}).filter(r=>r.modelo);
+    const malas=filas.filter(r=>!r.almacen||isNaN(TNUM(r.talla))).length;
     $('#iprev').innerHTML=`<p class="note ${malas?'':'ok'}">${fnum(filas.length)} filas leídas${malas?` · ${malas} sin almacén o talla válida (se saltarán)`:''}.</p>
       <div class="scroll"><table class="tbl sm"><tr>${['modelo','color','almacen','talla','pares','precio_publico'].map(h=>`<th>${h}</th>`).join('')}</tr>${filas.slice(0,6).map(r=>`<tr>${['modelo','color','almacen','talla','pares','precio_publico'].map(h=>`<td>${esc(r[h]??'')}</td>`).join('')}</tr>`).join('')}</table></div>`;
     $('#iok').disabled=!filas.length;
@@ -708,10 +719,10 @@ VISTAS.ventas=async v=>{
     const l=await rpc('cz_ventas_lista',{p:{desde:fol?null:$('#vdes').value,hasta:fol?null:$('#vhas').value,estado:$('#vest').value,almacen_id:$('#valm')?.value||null,folio:fol||null}});
     const vivas=l.filter(x=>x.estado!=='cancelada');
     $('#vres').innerHTML=`<div class="kpis"><div class="kpi"><span>Ventas</span><b>${vivas.length}</b></div><div class="kpi"><span>Total vendido</span><b>${money(vivas.reduce((s,x)=>s+ +x.total,0))}</b></div>
-      <div class="kpi"><span>Pares</span><b>${fnum(vivas.reduce((s,x)=>s+ +x.pares,0))}</b></div><div class="kpi ac"><span>Por cobrar</span><b>${money(vivas.reduce((s,x)=>s+ +x.saldo,0))}</b></div></div>
-      <div class="card scroll"><table class="tbl cards"><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Tienda</th><th class="r">Pares</th><th class="r">Total</th><th class="r">Saldo</th><th>Estado</th></tr></thead><tbody>
+      <div class="kpi"><span>${UC()}</span><b>${fnum(vivas.reduce((s,x)=>s+ +x.pares,0))}</b></div><div class="kpi ac"><span>Por cobrar</span><b>${money(vivas.reduce((s,x)=>s+ +x.saldo,0))}</b></div></div>
+      <div class="card scroll"><table class="tbl cards"><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Tienda</th><th class="r">${UC()}</th><th class="r">Total</th><th class="r">Saldo</th><th>Estado</th></tr></thead><tbody>
       ${l.map(x=>`<tr class="click" data-v="${x.id}"><td><b>${esc((S.cfg.serie_ticket||'T')+x.folio)}</b>${x.origen==='whatsapp'?' <span class="chip ok">WhatsApp</span>':''}</td><td data-l="Fecha">${fdt(x.creado)}</td>
-        <td data-l="Cliente">${esc(x.cliente||'Público')}</td><td data-l="Tienda">${esc(x.almacen)}</td><td class="r" data-l="Pares">${x.pares}</td><td class="r"><b>${money(x.total)}</b></td>
+        <td data-l="Cliente">${esc(x.cliente||'Público')}</td><td data-l="Tienda">${esc(x.almacen)}</td><td class="r" data-l="${UC()}">${x.pares}</td><td class="r"><b>${money(x.total)}</b></td>
         <td class="r" data-l="Saldo">${x.saldo>0?money(x.saldo):''}</td><td><span class="chip ${ESTADO[x.estado][1]}">${ESTADO[x.estado][0]}</span>${x.factura==='timbrada'?' <span class="chip">Facturada</span>':''}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin ventas en ese periodo.</td></tr>'}
       </tbody></table></div>`;
     $$('[data-v]').forEach(r=>r.onclick=()=>verVenta(r.dataset.v,pinta));
@@ -744,7 +755,7 @@ async function verVenta(id,alCambiar){
   if($('#vvfv'))$('#vvfv').onclick=()=>verFactura(fac.id,re);
   if($('#vvcob'))$('#vvcob').onclick=()=>abonar(v,re);
   if($('#vvcan'))$('#vvcan').onclick=()=>{
-    modal(`Cancelar venta ${(S.cfg.serie_ticket||'T')+v.folio}`,`<div class="stack"><p class="note" style="margin:0">Los pares regresan a ${esc(v.almacen)}.${v.pagado>0?` Se registra un reembolso de <b>${money2(v.pagado)}</b>.`:''}</p>
+    modal(`Cancelar venta ${(S.cfg.serie_ticket||'T')+v.folio}`,`<div class="stack"><p class="note" style="margin:0">La mercancía regresa a ${esc(v.almacen)}.${v.pagado>0?` Se registra un reembolso de <b>${money2(v.pagado)}</b>.`:''}</p>
       <label class="f">Motivo<input id="cmot" maxlength="200"></label>${v.pagado>0?`<label class="f">Reembolso en<select id="cfor">${['efectivo','tarjeta','transferencia'].map(f=>`<option value="${f}">${FORMAS[f]}</option>`).join('')}</select></label>`:''}</div>`,
       `<button class="btn g" data-close>Volver</button><button class="btn r" id="cok">Cancelar venta</button>`);
     $('#cok').onclick=e=>busy(e.currentTarget,async()=>{await rpc('cz_venta_cancelar',{p_venta:v.id,p_motivo:$('#cmot').value,p_reembolso_forma:$('#cfor')?.value||'efectivo'});cerrar();toast('Venta cancelada');await re()});
@@ -753,14 +764,14 @@ async function verVenta(id,alCambiar){
     const its=v.items.filter(i=>i.pares>i.devueltos);
     modal('Devolución',`<div class="stack"><table class="tbl">${its.map(i=>`<tr><td>${esc(i.modelo)} ${esc(i.color)} · T${tl(i.talla)}<br><span class="sm mu">Puede devolver hasta ${i.pares-i.devueltos}</span></td>
       <td style="width:90px"><input type="number" min="0" max="${i.pares-i.devueltos}" data-di="${i.id}" placeholder="0"></td></tr>`).join('')}</table>
-      <label class="f">Los pares regresan a<select id="dalm">${optAlm(v.almacen_id)}</select></label>
+      <label class="f">La mercancía regresa a<select id="dalm">${optAlm(v.almacen_id)}</select></label>
       <label class="f">Motivo<input id="dmot" maxlength="200" placeholder="Ej. Defecto, cambio de talla"></label>
       <label class="f">Si ya pagó de más<select id="dree"><option value="1">Reembolsar en efectivo</option><option value="t">Reembolsar a tarjeta</option><option value="0">No reembolsar (queda como saldo a favor en la venta)</option></select></label>
       <p class="mu sm" style="margin:0">Para un cambio de talla: haz la devolución y luego una venta nueva.</p></div>`,
       `<button class="btn g" data-close>Volver</button><button class="btn" id="dok">Registrar devolución</button>`);
     $('#dok').onclick=e=>busy(e.currentTarget,async()=>{
       const items=$$('[data-di]').map(i=>({item_id:i.dataset.di,pares:+i.value||0})).filter(x=>x.pares>0);
-      if(!items.length){toast('Indica cuántos pares regresan',1);return}
+      if(!items.length){toast('Indica cuántos regresan',1);return}
       const rr=$('#dree').value;
       const r=await rpc('cz_devolucion',{p_venta:v.id,p_items:items,p_almacen:$('#dalm').value,p_motivo:$('#dmot').value,p_reembolsar:rr!=='0',p_forma:rr==='t'?'tarjeta':'efectivo'});
       cerrar();toast(r.reembolso>0?`Devolución registrada. Reembolsa ${money2(r.reembolso)}`:'Devolución registrada');await re();
@@ -821,7 +832,7 @@ async function verCliente(c,alCambiar){
     <h3 style="font-size:15px;margin:6px 0">Pendientes de pago</h3>
     ${pend.length?`<table class="tbl">${pend.map(x=>`<tr class="click" data-pv="${x.id}"><td>${esc((S.cfg.serie_ticket||'T')+x.folio)} · ${fd(x.creado)}<br><span class="sm mu">${ESTADO[x.estado][0]} · total ${money(x.total)}</span></td><td class="r"><b>${money2(x.saldo)}</b></td></tr>`).join('')}</table>`:'<p class="mu">Sin saldo pendiente.</p>'}
     <h3 style="font-size:15px;margin:14px 0 6px">Historial</h3>
-    <table class="tbl">${vs.slice(0,30).map(x=>`<tr class="click" data-pv="${x.id}"><td>${esc((S.cfg.serie_ticket||'T')+x.folio)} · ${fd(x.creado)}</td><td>${x.pares} pares</td><td class="r">${money(x.total)}</td><td><span class="chip ${ESTADO[x.estado][1]}">${ESTADO[x.estado][0]}</span></td></tr>`).join('')||'<tr><td class="mu">Sin compras.</td></tr>'}</table>`,
+    <table class="tbl">${vs.slice(0,30).map(x=>`<tr class="click" data-pv="${x.id}"><td>${esc((S.cfg.serie_ticket||'T')+x.folio)} · ${fd(x.creado)}</td><td>${x.pares} ${U(+x.pares)}</td><td class="r">${money(x.total)}</td><td><span class="chip ${ESTADO[x.estado][1]}">${ESTADO[x.estado][0]}</span></td></tr>`).join('')||'<tr><td class="mu">Sin compras.</td></tr>'}</table>`,
     `<button class="btn g" id="vcwa">Mandar estado de cuenta</button><button class="btn g" id="vced">Editar</button>`);
   $$('[data-pv]').forEach(r=>r.onclick=()=>verVenta(r.dataset.pv,alCambiar));
   $('#vced').onclick=()=>editarCliente(c,()=>{cerrar();alCambiar&&alCambiar()});
@@ -838,7 +849,7 @@ VISTAS.corte=async v=>{
   ${c?`<p class="mu" style="margin-top:-6px">Caja abierta desde ${fdt(c.abierto)} · fondo inicial ${money2(c.fondo_inicial)} <button class="lnk" id="kfondo">Cambiar fondo</button></p>
     <div class="kpis"><div class="kpi ok"><span>Efectivo que debe haber</span><b>${money2(c.efectivo_esperado)}</b></div>
       ${Object.entries(pf).filter(([f])=>f!=='efectivo').map(([f,n])=>`<div class="kpi"><span>${FORMAS[f]||f}</span><b>${money2(n)}</b></div>`).join('')}
-      <div class="kpi"><span>Ventas</span><b>${t.ventas||0}</b></div><div class="kpi"><span>Pares</span><b>${t.pares||0}</b></div></div>
+      <div class="kpi"><span>Ventas</span><b>${t.ventas||0}</b></div><div class="kpi"><span>${UC()}</span><b>${t.pares||0}</b></div></div>
     <div class="card"><table class="tbl"><tr><td>Fondo inicial</td><td class="r">${money2(c.fondo_inicial)}</td></tr>
       <tr><td>Cobrado en ventas</td><td class="r">${money2(t.cobrado_ventas)}</td></tr><tr><td>Abonos y apartados</td><td class="r">${money2(t.abonos)}</td></tr>
       <tr><td>Reembolsos</td><td class="r">${money2(t.reembolsos)}</td></tr><tr><td>De eso, en efectivo</td><td class="r">${money2(pf.efectivo||0)}</td></tr>
@@ -863,7 +874,7 @@ function pedirFondo(f){modal('Fondo inicial',`<label class="f">Efectivo con el q
   $('#fok').onclick=e=>busy(e.currentTarget,async()=>{await rpc('cz_corte_abrir',{p_almacen:S.alm,p_fondo:+$('#ff').value||0});cerrar();await cargar();ir('corte')})}
 function imprimirCorte(r,a){const t=r.totales||{};
   $('#print').innerHTML=`<div class="ticket"><h4>${esc(S.neg)}</h4><div class="c">CORTE DE CAJA<br>${esc(a.nombre)}</div><hr>Abrió: ${fdt(r.abierto)}<br>Cerró: ${fdt(r.cerrado)}<br>Por: ${esc(S.yo.nombre)}<hr>
-  <table><tr><td>Ventas</td><td class="r">${t.ventas}</td></tr><tr><td>Canceladas</td><td class="r">${t.canceladas}</td></tr><tr><td>Pares</td><td class="r">${t.pares}</td></tr>
+  <table><tr><td>Ventas</td><td class="r">${t.ventas}</td></tr><tr><td>Canceladas</td><td class="r">${t.canceladas}</td></tr><tr><td>${UC()}</td><td class="r">${t.pares}</td></tr>
   ${Object.entries(t.por_forma||{}).map(([f,n])=>`<tr><td>${FORMAS[f]||f}</td><td class="r">${money2(n)}</td></tr>`).join('')}
   <tr><td>Fondo inicial</td><td class="r">${money2(r.fondo_inicial)}</td></tr><tr><td>Efectivo esperado</td><td class="r">${money2(r.efectivo_esperado)}</td></tr>
   <tr><td>Efectivo contado</td><td class="r">${money2(r.efectivo_contado)}</td></tr><tr><td><b>Diferencia</b></td><td class="r"><b>${money2(r.diferencia)}</b></td></tr></table><hr><div class="c">Firma: ____________________</div></div>`;
@@ -881,21 +892,21 @@ VISTAS.reportes=async v=>{
     const maxD=Math.max(1,...r.por_dia.map(x=>+x.total));const maxT=Math.max(1,...r.por_talla.map(x=>+x.pares));const maxM=Math.max(1,...r.top_modelos.map(x=>+x.pares));
     const margen=s.total>0?Math.round(s.utilidad/s.total*100):0;
     $('#rres').innerHTML=`<div class="kpis"><div class="kpi"><span>Vendido</span><b>${money(s.total)}</b></div><div class="kpi ok"><span>Utilidad bruta</span><b>${money(s.utilidad)}</b></div>
-      <div class="kpi"><span>Margen</span><b>${margen}%</b></div><div class="kpi"><span>Pares</span><b>${fnum(s.pares)}</b></div><div class="kpi"><span>Ventas</span><b>${s.ventas}</b></div>
+      <div class="kpi"><span>Margen</span><b>${margen}%</b></div><div class="kpi"><span>${UC()}</span><b>${fnum(s.pares)}</b></div><div class="kpi"><span>Ventas</span><b>${s.ventas}</b></div>
       <div class="kpi"><span>Ticket promedio</span><b>${money(s.ticket_promedio)}</b></div><div class="kpi ac"><span>Por cobrar</span><b>${money(r.por_cobrar.total+r.por_cobrar.apartados)}</b></div>
       <div class="kpi"><span>Inventario a costo</span><b>${money(r.inventario.valor_costo)}</b></div></div>
     <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px">
       <div class="card"><h3 style="font-size:15px">Ventas por día</h3>${r.por_dia.length?`<div class="bar">${r.por_dia.map(x=>`<div style="height:${x.total/maxD*100}%" title="${fd(x.dia+'T12:00')}: ${money(x.total)} (${x.ventas} ventas)"></div>`).join('')}</div>
         <div class="row sm mu"><span>${fd(r.por_dia[0].dia+'T12:00')}</span><span class="sp"></span><span>${fd(r.por_dia[r.por_dia.length-1].dia+'T12:00')}</span></div>`:'<p class="empty">Sin ventas.</p>'}</div>
       <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Modelos más vendidos</h3>${r.top_modelos.map(x=>`<div class="hbar"><span>${esc(x.modelo)} <span class="mu">${esc(x.color)}</span></span><i style="width:${x.pares/maxM*100}%"></i><b class="num">${x.pares}</b></div>`).join('')||'<p class="empty">Sin ventas.</p>'}</div>
-      <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Pares vendidos por talla</h3>${r.por_talla.map(x=>`<div class="hbar"><span>Talla ${tl(x.talla)}</span><i style="width:${x.pares/maxT*100}%"></i><b class="num">${x.pares}</b></div>`).join('')||'<p class="empty">Sin ventas.</p>'}
+      <div class="card"><h3 style="font-size:15px;margin-bottom:6px">${UC()} vendidos por talla</h3>${r.por_talla.map(x=>`<div class="hbar"><span>Talla ${tl(x.talla)}</span><i style="width:${x.pares/maxT*100}%"></i><b class="num">${x.pares}</b></div>`).join('')||'<p class="empty">Sin ventas.</p>'}
         <p class="mu sm">Úsalo para decidir la corrida de tu próxima producción.</p></div>
       <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Cómo te pagaron</h3><table class="tbl">${Object.entries(r.por_forma).map(([f,n])=>`<tr><td>${f==='abonos'?'Abonos de crédito':(FORMAS[f]||f)}</td><td class="r">${money2(n)}</td></tr>`).join('')}</table>
         <h3 style="font-size:15px;margin:14px 0 6px">Por canal</h3><table class="tbl">${Object.entries(r.por_canal).map(([c,n])=>`<tr><td>${c==='mayoreo'?'Mayoreo':'Menudeo'}</td><td class="r">${money2(n)}</td></tr>`).join('')}</table></div>
       <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Por tienda y vendedor</h3><table class="tbl">${r.por_almacen.map(x=>`<tr><td>${esc(x.almacen)}</td><td class="r">${x.ventas} ventas</td><td class="r">${money(x.total)}</td></tr>`).join('')}</table>
         <table class="tbl" style="margin-top:10px">${r.por_vendedor.map(x=>`<tr><td>${esc(x.vendedor)}</td><td class="r">${x.ventas} ventas</td><td class="r">${money(x.total)}</td></tr>`).join('')}</table></div>
       <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Sin venta en 60 días</h3><p class="mu sm" style="margin-top:0">Dinero parado en inventario: considera rematar o no volver a producir.</p>
-        <table class="tbl">${r.sin_movimiento.map(x=>`<tr><td>${esc(x.modelo)} <span class="mu">${esc(x.color)}</span></td><td class="r">${x.pares} pares</td><td class="r">${money(x.valor)}</td></tr>`).join('')||'<tr><td class="mu">Todo se está moviendo.</td></tr>'}</table></div>
+        <table class="tbl">${r.sin_movimiento.map(x=>`<tr><td>${esc(x.modelo)} <span class="mu">${esc(x.color)}</span></td><td class="r">${x.pares} ${U(+x.pares)}</td><td class="r">${money(x.valor)}</td></tr>`).join('')||'<tr><td class="mu">Todo se está moviendo.</td></tr>'}</table></div>
       <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Clientes que deben</h3><table class="tbl">${r.por_cobrar.clientes.map(x=>`<tr><td>${esc(x.cliente)}<br><span class="sm mu">desde ${fd(x.desde)}</span></td><td class="r"><b>${money2(x.saldo)}</b></td></tr>`).join('')||'<tr><td class="mu">Nadie debe.</td></tr>'}</table></div>
     </div>`};
   $$('#rrap button').forEach(b=>b.onclick=()=>{const d=b.dataset.d;$('#rhas').value=hoy();
@@ -968,9 +979,9 @@ VISTAS.movs=async v=>{
     <select id="mmod" style="flex:2 1 200px"><option value="">Todos los modelos</option>${optMod('')}</select><select id="malm" style="flex:1 1 150px"><option value="">Todos los almacenes</option>${optAlm('')}</select>
     <input id="mdes" type="date" style="flex:1 1 140px"><input id="mhas" type="date" style="flex:1 1 140px"></div><div id="mres"></div>`;
   const pinta=async()=>{const l=await rpc('cz_movimientos',{p:{tipo:$('#mtipo').value,modelo_id:$('#mmod').value||null,almacen_id:$('#malm').value||null,desde:$('#mdes').value||null,hasta:$('#mhas').value||null,limite:400}});
-    $('#mres').innerHTML=`<div class="card scroll"><table class="tbl cards"><thead><tr><th>Fecha</th><th>Tipo</th><th>Modelo</th><th class="r">Talla</th><th class="r">Pares</th><th>Almacén</th><th>Detalle</th><th>Usuario</th></tr></thead><tbody>
+    $('#mres').innerHTML=`<div class="card scroll"><table class="tbl cards"><thead><tr><th>Fecha</th><th>Tipo</th><th>Modelo</th><th class="r">Talla</th><th class="r">${UC()}</th><th>Almacén</th><th>Detalle</th><th>Usuario</th></tr></thead><tbody>
       ${l.map(x=>`<tr><td class="mu">${fdt(x.creado)}</td><td><b>${MOV[x.tipo]||x.tipo}</b>${x.folio?` <span class="chip">${esc((S.cfg.serie_ticket||'T')+x.folio)}</span>`:''}</td><td data-l="Modelo">${esc(x.modelo||'')} ${esc(x.color||'')}</td>
-        <td class="r" data-l="Talla">${x.talla!=null?tl(x.talla):''}</td><td class="r num" data-l="Pares" style="color:${x.pares<0?'var(--er)':'var(--ok)'}"><b>${x.pares>0?'+':''}${x.pares}</b></td>
+        <td class="r" data-l="Talla">${x.talla!=null?tl(x.talla):''}</td><td class="r num" data-l="${UC()}" style="color:${x.pares<0?'var(--er)':'var(--ok)'}"><b>${x.pares>0?'+':''}${x.pares}</b></td>
         <td data-l="Almacén">${x.origen&&x.destino?esc(x.origen)+' → '+esc(x.destino):esc(x.origen||x.destino||'')}</td><td data-l="Detalle" class="sm">${esc(x.motivo||'')}</td><td data-l="Usuario" class="sm">${esc(x.usuario||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin movimientos.</td></tr>'}</tbody></table></div>`};
   ['mtipo','mmod','malm','mdes','mhas'].forEach(id=>$('#'+id).onchange=pinta);await pinta();
 };
@@ -986,7 +997,8 @@ VISTAS.ajustes=async v=>{
       <label class="f">Pie del ticket<span class="h">Política de cambios</span><input id="apie" value="${esc(c.ticket_pie||'')}"></label>
       <div class="grid2"><label class="f">Serie de tickets<input id="aser" value="${esc(c.serie_ticket||'T')}" maxlength="5"></label>
         <label class="f">Ancho del ticket<select id="aanc"><option value="80">80 mm</option><option value="58"${LS.get('ticket','80')==='58'?' selected':''}>58 mm</option></select></label></div>
-      <div class="grid2"><label class="f">Mayoreo desde (pares)<input id="amin" type="number" min="1" value="${c.mayoreo_min_pares||12}"></label>
+      <label class="f">Giro del negocio<span class="h">Cambia las tallas sugeridas y si se cuentan pares o piezas</span><select id="agiro">${[["calzado","Calzado (pares)"],["ropa","Ropa (piezas)"],["accesorios","Accesorios (piezas)"],["mixto","Mixto: ropa, calzado y accesorios (piezas)"]].map(([k,l])=>`<option value="${k}"${(c.giro||"calzado")===k?" selected":""}>${l}</option>`).join("")}</select></label>
+      <div class="grid2"><label class="f">Mayoreo desde (${U()})<input id="amin" type="number" min="1" value="${c.mayoreo_min_pares||12}"></label>
         <label class="f">Precios<select id="aiva"><option value="1">Ya incluyen IVA</option><option value="0"${c.precios_con_iva===false?' selected':''}>Más IVA</option></select></label></div>
       <h3 style="margin-top:6px">Agente de WhatsApp</h3>
       <label class="row" style="gap:10px"><input type="checkbox" id="aag" ${c.agente_inventario?'checked':''} style="width:22px;height:22px"> El agente contesta con el inventario en vivo y aparta pedidos</label>
@@ -994,7 +1006,7 @@ VISTAS.ajustes=async v=>{
       <button class="btn" id="aguardar">Guardar</button></section>
 
     <section class="card stack"><div class="row"><h3>Tiendas y almacenes</h3><span class="sp"></span><button class="btn g s" id="aalm">+ Almacén</button></div>
-      <table class="tbl">${S.alms.map(a=>`<tr class="click" data-a="${a.id}"><td><b>${esc(a.nombre)}</b><br><span class="sm mu">${TIPO_ALM[a.tipo]}${a.vende?' · vende':' · no vende'}${a.visible_agente?' · lo ve el agente':''}</span></td><td class="r">${fnum(S.mods.reduce((s,m)=>s+stkAlm(m,a.id),0))} pares</td></tr>`).join('')||'<tr><td class="mu">Sin almacenes.</td></tr>'}</table></section>
+      <table class="tbl">${S.alms.map(a=>`<tr class="click" data-a="${a.id}"><td><b>${esc(a.nombre)}</b><br><span class="sm mu">${TIPO_ALM[a.tipo]}${a.vende?' · vende':' · no vende'}${a.visible_agente?' · lo ve el agente':''}</span></td><td class="r">${fnum(S.mods.reduce((s,m)=>s+stkAlm(m,a.id),0))} ${U()}</td></tr>`).join('')||'<tr><td class="mu">Sin almacenes.</td></tr>'}</table></section>
 
     <section class="card stack"><div class="row"><h3>Usuarios</h3><span class="sp"></span><button class="btn g s" id="ausr">+ Usuario</button></div>
       <p class="mu sm" style="margin:0">Fábrica: registra producción y traspasos. Vendedor y Cajero: caja, clientes y corte de su tienda. Encargado: todo menos usuarios y facturación.</p>
@@ -1004,7 +1016,7 @@ VISTAS.ajustes=async v=>{
   </div>`;
   $('#aguardar').onclick=e=>busy(e.currentTarget,async()=>{LS.set('ticket',$('#aanc').value);
     await rpc('cz_config_guardar',{p:{nombre_comercial:$('#an').value,ticket_encabezado:$('#aenc').value,ticket_pie:$('#apie').value,serie_ticket:$('#aser').value,
-      mayoreo_min_pares:+$('#amin').value||12,precios_con_iva:$('#aiva').value==='1',agente_inventario:$('#aag').checked,apartado_horas:+$('#ahor').value||48}});
+      mayoreo_min_pares:+$('#amin').value||12,precios_con_iva:$('#aiva').value==='1',agente_inventario:$('#aag').checked,apartado_horas:+$('#ahor').value||48,giro:$('#agiro').value}});
     await cargar();toast('Ajustes guardados')});
   $('#aalm').onclick=()=>editarAlmacen(null);
   $$('[data-a]').forEach(r=>r.onclick=()=>editarAlmacen(almById(r.dataset.a)));
@@ -1048,7 +1060,7 @@ function editarAlmacen(a){
     <label class="row" style="gap:10px"><input type="checkbox" id="wa" ${a?.visible_agente??true?'checked':''} style="width:22px;height:22px"> El agente de WhatsApp puede ofrecer estos pares</label></div>`,
     `${a?'<button class="btn r" id="wdel">Desactivar</button><span class="sp"></span>':''}<button class="btn g" data-close>Cancelar</button><button class="btn" id="wok">Guardar</button>`);
   $('#wok').onclick=e=>busy(e.currentTarget,async()=>{await rpc('cz_almacen_guardar',{p:{id:a?.id||null,nombre:$('#wn').value,tipo:$('#wt').value,vende:$('#wv').checked,visible_agente:$('#wa').checked}});cerrar();await cargar();ir('ajustes')});
-  if(a)$('#wdel').onclick=e=>busy(e.currentTarget,async()=>{if(S.mods.some(m=>stkAlm(m,a.id)>0)){toast('Primero traspasa sus pares a otro almacén',1);return}
+  if(a)$('#wdel').onclick=e=>busy(e.currentTarget,async()=>{if(S.mods.some(m=>stkAlm(m,a.id)>0)){toast('Primero traspasa su mercancía a otro almacén',1);return}
     if(!confirm(`¿Desactivar ${a.nombre}?`))return;await rpc('cz_almacen_guardar',{p:{id:a.id,nombre:a.nombre,activo:false}});cerrar();await cargar();ir('ajustes')});
 }
 function editarUsuario(u){
@@ -1077,8 +1089,8 @@ document.addEventListener('click',e=>{
   const id=e.target.closest('button')?.id;
   const ix=b=>+e.target.closest('button').dataset[b];
   if(e.target.closest('[data-cm]')){const i=ix('cm');S.cart[i].n--;if(S.cart[i].n<=0)S.cart.splice(i,1);pintaCart();return}
-  if(e.target.closest('[data-cmas]')){const i=ix('cmas'),x=S.cart[i];if(x.n+1>stk(modById(x.id),S.alm,x.t)){toast('No hay más pares de esa talla aquí',1);return}x.n++;pintaCart();return}
-  if(e.target.closest('[data-cp]')){const i=ix('cp');const p=prompt('Precio por par',precioLinea(S.cart[i]));if(p!==null&&p!==''&&!isNaN(+p)){S.cart[i].precio=+p;pintaCart()}return}
+  if(e.target.closest('[data-cmas]')){const i=ix('cmas'),x=S.cart[i];if(x.n+1>stk(modById(x.id),S.alm,x.t)){toast('No hay más de esa talla aquí',1);return}x.n++;pintaCart();return}
+  if(e.target.closest('[data-cp]')){const i=ix('cp');const p=prompt('Precio unitario',precioLinea(S.cart[i]));if(p!==null&&p!==''&&!isNaN(+p)){S.cart[i].precio=+p;pintaCart()}return}
   if(id==='cvaciar'){if(confirm('¿Vaciar la venta?')){S.cart=[];S.desc=0;S.cli=null;pintaCart()}return}
   if(id==='ccli'){buscarCliente(c=>{S.cli=c;cerrar();if(c.tipo==='mayoreo'&&S.canal!=='mayoreo'){S.canal='mayoreo';pintaCanal();pintaProds()}pintaCart()});return}
   if(id==='cquitacli'){S.cli=null;pintaCart();return}
