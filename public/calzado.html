@@ -376,7 +376,7 @@ async function ir(tab){
   const vis=tabsVisibles();if(!vis.find(t=>t[0]===tab))tab=vis[0][0];
   S.tab=tab;LS.set('tab',tab);pintaTabs();if(typeof pintaFcart==='function')pintaFcart();
   const v=$('#view');v.innerHTML='<p class="empty">Cargando…</p>';
-  try{await VISTAS[tab](v)}catch(e){v.innerHTML=`<p class="note er">${esc(emsg(e))}</p>`;console.error(e)}
+  try{await VISTAS[tab](v)}catch(e){if(S.tab!==tab)return;v.innerHTML=`<p class="note er">${esc(emsg(e))}</p>`;console.error(e)}
   window.scrollTo(0,0);
 }
 
@@ -1241,7 +1241,7 @@ async function arrancar(){
     $('#lerr').textContent=emsg(e)==='Tu usuario no tiene acceso al módulo de calzado.'?'Tu cuenta no tiene activado el sistema de calzado. Pídeselo a Incubadora de Negocios.':emsg(e);
     $('#lerr').classList.remove('hid');return}
   $('#login').classList.add('hid');$('#app').classList.remove('hid');
-  ir(LS.get('tab','caja'));
+  ir(LS.get('tab','inicio'));
 }
 arrancar();
 
