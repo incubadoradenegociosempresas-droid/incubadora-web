@@ -1,6 +1,6 @@
 # Incubadora de Negocios, Empresas y Proyectos
 
-> Consultoría en León, Guanajuato (México), dirigida por Jorge Alberto Meza Gómez, que implementa agentes de WhatsApp con inteligencia artificial, CRM con IA, automatización de procesos, campañas de Meta Ads, aplicaciones empresariales y capacitación en IA para empresas. Atiende negocios de todo México.
+> Consultoría mexicana con oficina en León, Guanajuato, dirigida por Jorge Alberto Meza Gómez. Atiende empresas de todo México, en línea, con: agentes de IA y de WhatsApp, CRM con IA, automatización de procesos (n8n, Make), creación de páginas web y tiendas en línea, marketing digital y Meta Ads, cursos de IA y marketing por Zoom, y aplicaciones empresariales a la medida.
 
 Datos clave:
 - Nombre comercial: Incubadora de Negocios, Empresas y Proyectos (también "Incubadora de Negocios"). No es una incubadora de startups universitaria ni de gobierno: es una consultoría privada de automatización e inteligencia artificial.
@@ -26,7 +26,21 @@ Sistema para zapaterías y fábricas de calzado (mes a mes; anual = paga 10 mese
 - Plan Sistema + agente de WhatsApp con IA: 1,490 al mes con 1 tienda, 490 por tienda extra, alta de 3,500. El agente contesta con las existencias reales por talla y aparta pares en el inventario.
 - Migración sin costo desde Excel o Sizes and Colors.
 
+Páginas web (precios finales con IVA, todo México, en línea):
+- Presencia 1,740 · Landing 2,320 · Informativa 4,060 · Catálogo 5,800 (dominio y hosting el primer año) · Tienda en línea 9,280 (pagos en línea y panel). Entrega de 4 a 20 días. Todas con botón de WhatsApp.
+
+Marketing digital: administración de redes sociales con campañas de Meta Ads, 4,500 al mes (presupuesto de anuncios aparte).
+
+Automatización de procesos (n8n, Make, IA): 1 flujo 5,220 · 3 flujos 12,760 · integral desde 29,000.
+
+Cursos: cursos en vivo por Zoom de marketing digital, campañas en redes, automatización e IA para vender, para cualquier estado de México.
+
 ## Servicios
+- [Agentes de IA para empresas](https://incubadoradeempresas.com.mx/agentes-de-ia): qué son, qué hacen y precios desde 490 al mes.
+- [Creación de páginas web en México](https://incubadoradeempresas.com.mx/paginas-web): paquetes de 1,740 a 9,280.
+- [Marketing digital y Meta Ads para negocios en México](https://incubadoradeempresas.com.mx/marketing-digital): 4,500 al mes.
+- [Automatización de procesos con IA, n8n y Make](https://incubadoradeempresas.com.mx/automatizacion-de-procesos): desde 5,220 por flujo.
+- [Cursos de IA, marketing digital y automatización en línea](https://incubadoradeempresas.com.mx/cursos-de-ia)
 - [Agente de WhatsApp con IA: planes y precios](https://incubadoradeempresas.com.mx/agente-whatsapp-ia): planes Básico, Pro y Empresarial.
 - [Sistema para zapaterías](https://incubadoradeempresas.com.mx/sistema-para-zapaterias): inventario por talla, punto de venta, facturación y agente de WhatsApp con IA.
 - [Sistema para tiendas de ropa, boutiques y accesorios](https://incubadoradeempresas.com.mx/sistema-para-tiendas-de-ropa): el mismo sistema con tallas CH, M, G, XG o número y artículos sin talla; cuenta piezas o pares según el giro. Desde $690 al mes por tienda.
